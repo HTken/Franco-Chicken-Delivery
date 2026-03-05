@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Be Vietnam Pro", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 md:px-10 lg:px-40 bg-background-light dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">restaurant</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Franco Chicken</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4">
+
+<div class="flex flex-col gap-1 mb-6">
+<h1 class="text-2xl font-bold">Mis Pedidos</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Gestiona y repite tus pedidos favoritos</p>
+</div>
+
+<div class="mb-6">
+<div class="flex border-b border-primary/10 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-bold">En curso</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-3 pt-2" href="#">
+<span class="text-sm font-bold">Historial</span>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
+<span class="text-sm font-bold">Cancelados</span>
+</a>
+</div>
+</div>
+
+<div class="flex flex-col gap-4">
+
+<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm hover:border-primary/20 transition-all">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">Entregado</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">• 12 May, 2024 - 20:15</span>
+</div>
+<p class="text-lg font-bold leading-tight">Pedido #8291</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm">1/4 Pollo + Papas + Ensalada + Inka Kola 500ml</p>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-lg">S/ 24.90</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">replay</span>
+<span>Repetir Pedido</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
+<span class="material-symbols-outlined text-lg">description</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Grilled rotisserie chicken with french fries and salad" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC1jfqvyk7HvOATdGweEwSbmiJUXye7RBDRZnd0wSJafTxdv676tj2IvpUBX0Dt5rEfGW8slCYwSxTEXeChKkK4SVQQ9bdWXtsgimHswL60vztUCgWyePV6kabQMpsq8JFCiGFStTIaJWBEGXpW2r77so0bwInhIKCKPmdZBekM4pO7PViJS8PqDnLRIL6_plfbdw9IEzBdjWQaaE_0_tTcQHqFPjK6Gn1jZwyfIbOkt56AA_t-TLIoieWThcR_B8DulG2j7Lbj1aw");'></div>
+</div>
+
+<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm hover:border-primary/20 transition-all">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">Entregado</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">• 05 May, 2024 - 13:40</span>
+</div>
+<p class="text-lg font-bold leading-tight">Pedido #7150</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm">1/2 Pollo + Papas XXL + 2 Cremas Extra</p>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-lg">S/ 42.50</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">replay</span>
+<span>Repetir Pedido</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
+<span class="material-symbols-outlined text-lg">description</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Half roast chicken platter with crispy potatoes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpEmTGGfJOr8yvIJl8AcIGHE4jJdtYTIKbIidtol-gYLVO2ju9ccvW7HyVGHqqXlpUrOup82S293koAqHhS-82T0IH6yjo0g2Oai7udkh21LrgrUI-c1VMMxRbdg-OMu8pmLP9nNh_WdbvK78ejuZsIxnyaKZa5KAO6Hsgj9H32m1d51qXmUrAPSLrTOXqU3VMdZLrlrwZovGGAwHV9lx-ah3g4GVf3WdpY_gOngM53uGTSXVkS-cU_R2IIGgOd7KRt94lWkwRiXA");'></div>
+</div>
+
+<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-primary/5 dark:bg-primary/10 p-5 border border-primary/30 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary text-white">En Camino</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">• Hoy - 19:45</span>
+</div>
+<p class="text-lg font-bold leading-tight">Pedido #9012</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Mostrito Franco + Porción de Arroz Chaufa</p>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-lg">S/ 28.00</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary/20 text-primary border border-primary/30 gap-2 text-sm font-bold">
+<span class="material-symbols-outlined text-lg">location_on</span>
+<span>Rastrear Pedido</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Fried chicken and fried rice typical peruvian combo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4BxepWp1Qsu7XWEwxXpRCE1qcrokN0MXjukeGdRmSQ-4DcmPcsoCusM4EoU5aXcPeQ2_WX7a-iQR50mEBng17xfyCeaYTrX8dGSvzRvJLI2W5kdChUfq-z9QPLMpQdDoG8oOAf2IpteM19kln4a7qF7b38Qnn6-T0iB66y8ZfIQSXjPY-mE3Jw2dJaG8ciOJuaTKK6o6T2qxqs3O7J-ShjHNBEdp6vBkWWM_zxhZKlmAEnemYum3a9zYQPzoGOch_iBs96lBLtbo");'></div>
+</div>
+
+<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm opacity-80">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-500/10 text-slate-500 border border-slate-500/20">Entregado</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs">• 28 Abr, 2024 - 12:30</span>
+</div>
+<p class="text-lg font-bold leading-tight">Pedido #6542</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm">1 Pollo Entero + Papas Familiares + Ensalada Familiar</p>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-lg">S/ 72.00</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-lg">replay</span>
+<span>Repetir Pedido</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
+<span class="material-symbols-outlined text-lg">description</span>
+</button>
+</div>
+</div>
+<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Full family chicken rotisserie combo with sides" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjNaA-eNL7JGS3mRsQBpZlNUWPsfxKMjH-1yun8ws4gfJQ7owf5n_p5wnEWyo38vtzRBbOqwkOVVPyaqzhwlwpXgvQXU13t_f3OJzXMcwwal1OsQnsXluIusphP1kNnWk7DjKDOX1Cuvn2zoC2PgZ8QSWR38r_nDun6_kM922ZyzOrZ2foVWO4th_w7izyFiZ_ZpvZukfYboyFcI_U0KWpycizUsnTUnXLV0QrreUF0-7QUrEbwYgEpEGnQYFOxWbhqI7ZYe0bMYg");'></div>
+</div>
+</div>
+
+<div class="mt-10 p-6 rounded-xl bg-primary/10 border border-primary/20 flex flex-col md:flex-row items-center gap-6">
+<div class="size-12 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h3 class="font-bold text-lg">¿Necesitas ayuda con un pedido?</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm">Si tienes algún problema con tu entrega o los productos, nuestro equipo está listo para ayudarte.</p>
+</div>
+<button class="px-6 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-sm whitespace-nowrap">
+                            Contactar Soporte
+                        </button>
+</div>
+</div>
+</main>
+
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-bold">Menú</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-bold">Pedidos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">local_offer</span>
+<span class="text-[10px] font-bold">Promos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Perfil</span>
+</button>
+</div>
+
+<div class="h-20 md:hidden"></div>
+</div>
+</div>
+</body></html>

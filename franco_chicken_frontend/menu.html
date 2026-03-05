@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Franco Chicken - La Carta</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <div class="bg-primary p-1.5 rounded-lg">
+                        <span class="material-symbols-outlined text-white">restaurant</span>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight hidden sm:block">Franco Chicken</h1>
+                </div>
+                <div class="flex-1 max-w-md">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+                        </div>
+                        <input id="search-input" class="block w-full pl-10 pr-3 py-2 border-none bg-slate-100 dark:bg-primary/10 rounded-xl focus:ring-2 focus:ring-primary text-sm placeholder-slate-500 dark:placeholder-slate-400" placeholder="Buscar un platillo..." type="text"/>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-primary/20 rounded-full transition-colors">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span id="cart-count" class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-primary/20 border border-primary/30 overflow-hidden">
+                        <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNrrYDCwAwNWDfRvhZ9Bv8jsOXBI7xSIi2PYjltjEHWsIxTXMGvE5_zhoODrHs4PE7tRtJt_8QuJhQ-hPdEQee0xjGmXNIa0tJKCsKQZsLDZMwei51bOCw_wWsbCigezjlYWGI5LHyFIhMPnSYQIiNZXxGch9kC5XCUQPHSQ9UIlh09p-LY5GUqc-t-sa6wxCimySIZIjHgulgw2baUo1MfKb7Aj7UlsVUH15z39WIFQrZT7zNEhrZzMguK7kfdaMwOGlwpgViDIo"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Recomendaciones del Chef</h2>
+                <a class="text-primary text-sm font-semibold hover:underline" href="#">Ver todo</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative bg-slate-50 dark:bg-primary/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-primary/10 hover:border-primary transition-all shadow-sm">
+                    <div class="h-48 w-full overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmBF_ldiwJtrC2eHaqYuRX0Z77V6fPjere4F08pCA_83097bo9zzw9eTjc6UXIUgf6q77wgHuWnDVJ5FCeFwwpJEB-nqrRqYEUYMjYJ3vA-DST764EHF2EhsSz5hYEYw7whsQW5my2uoDDmheZ3AMbDWmjYMZO0qPvliYR1L-45_A9oJdI1sMGfpYcdam3GzRuoRShMNfYk1PCW10uHuyyQA7xk5QVCmNNxWn3fjZAM5E9i5ABQvHV6QvNzsv09s_IsylpQXawoEI"/>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold">Combo Familiar Franco</h3>
+                            <span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">Popular</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Pollo entero, papas grandes, ensalada clásica y gaseosa 1.5L.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">S/ 65.90</span>
+                            <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors">
+                                <span class="material-symbols-outlined text-sm">add</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </section>
+
+        <nav class="flex overflow-x-auto pb-4 mb-8 gap-4 no-scrollbar">
+            <button class="flex-shrink-0 bg-primary text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg shadow-primary/20">Combos</button>
+            <button class="flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2 rounded-full font-bold text-sm hover:bg-primary/20 transition-colors">Pollo Solo</button>
+            <button class="flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2 rounded-full font-bold text-sm hover:bg-primary/20 transition-colors">Guarniciones</button>
+        </nav>
+
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+    </main>
+
+    <div class="fixed bottom-6 inset-x-4 md:hidden">
+        <button class="w-full bg-primary text-white py-4 rounded-2xl font-bold flex items-center justify-between px-6 shadow-2xl shadow-primary/40">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined">shopping_basket</span>
+                <span>Mi Pedido</span>
+            </div>
+        </button>
+    </div>
+
+    <script>
+        const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo'));
+        if (!usuarioActivo) {
+            window.location.href = 'index.html'; 
+        }
+
+        const gridProductos = document.getElementById('product-grid');
+        const searchInput = document.getElementById('search-input');
+        const cartCount = document.getElementById('cart-count');
+        
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+        async function cargarProductos(palabraClave = '') {
+            try {
+                let url = 'http://localhost:8080/api/productos';
+                if (palabraClave.trim() !== '') {
+                    url = `http://localhost:8080/api/productos/buscar?q=${palabraClave}`;
+                }
+
+                const response = await fetch(url);
+                const productos = await response.json();
+
+                dibujarProductos(productos);
+            } catch (error) {
+                console.error("Error al cargar la carta:", error);
+                gridProductos.innerHTML = '<p class="text-red-500 col-span-full">Error al conectar con el servidor.</p>';
+            }
+        }
+
+        function dibujarProductos(productos) {
+            gridProductos.innerHTML = ''; 
+
+            if (productos.length === 0) {
+                gridProductos.innerHTML = '<p class="text-slate-500 col-span-full">No se encontraron platillos.</p>';
+                return;
+            }
+
+            productos.forEach(prod => {
+                const tarjetaHTML = `
+                <div class="bg-slate-50 dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/10 overflow-hidden flex flex-col">
+                    <div class="relative h-40">
+                        <img class="w-full h-full object-cover" src="${prod.imagenUrl || 'https://via.placeholder.com/300x200?text=Sin+Foto'}" alt="${prod.nombre}"/>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h4 class="font-bold text-sm mb-1">${prod.nombre}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">${prod.descripcion || ''}</p>
+                        <div class="mt-auto flex items-center justify-between gap-2">
+                            <span class="font-bold text-primary">S/ ${prod.precio.toFixed(2)}</span>
+                            <button onclick="agregarAlCarrito(${prod.id}, '${prod.nombre}', ${prod.precio})" class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-1.5 rounded-lg transition-all">
+                                <span class="material-symbols-outlined text-base">add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+                gridProductos.innerHTML += tarjetaHTML;
+            });
+        }
+
+        window.agregarAlCarrito = function(id, nombre, precio) {
+            const itemExistente = carrito.find(item => item.productoId === id);
+            if (itemExistente) {
+                itemExistente.cantidad += 1;
+            } else {
+                carrito.push({ productoId: id, nombre: nombre, precio: precio, cantidad: 1 });
+            }
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContador();
+        };
+
+        function actualizarContador() {
+            const total = carrito.reduce((suma, item) => suma + item.cantidad, 0);
+            if(cartCount) cartCount.innerText = total;
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                cargarProductos(e.target.value);
+            });
+        }
+
+        actualizarContador();
+        cargarProductos();
+    </script>
+</body>
+</html>

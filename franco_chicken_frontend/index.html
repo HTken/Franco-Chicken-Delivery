@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Franco Chicken</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex min-h-screen">
+
+<div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" data-alt="Appetizing golden brown rotisserie chicken with herbs on a dark rustic platter" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIZRyZ8qQYOZ4LC1HhO_EsmNGCweavTF6eWerOlJBNsW1vNp7D8YHEVkfAj4hsX4sCfasC4RNwCjQn-qio4jj8BLFHAUjJKVKJfNxsd2SZ0iYBUSozEdtkUaICFWQKghg84R3BfStpwjLTHRni9S_y6KMNu8jRl9uS_tnVgjOHs6_9aOIhLv80C6r9VZjMeFB1ICbla8FrVMxRgFhtda-q24iUyOehaKJySCs1lAipbKP4rBT_m3eAZkACmgJ3jdsG9uNpbEJJKvY");'>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 p-12 flex flex-col justify-between h-full">
+<div class="flex items-center gap-2">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white text-3xl">restaurant</span>
+</div>
+<h1 class="text-white text-2xl font-black tracking-tight">Franco Chicken</h1>
+</div>
+<div class="max-w-md">
+<h2 class="text-white text-5xl font-black leading-tight mb-4">The Secret's in the Flame.</h2>
+<p class="text-slate-300 text-lg">Authentic charcoal-grilled perfection, delivered straight to your door since 1994.</p>
+</div>
+</div>
+</div>
+
+<div class="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12 lg:p-20">
+<div class="w-full max-w-md space-y-8">
+
+<div class="lg:hidden flex flex-col items-center mb-8">
+<div class="bg-primary p-3 rounded-xl mb-4 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-4xl">restaurant</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-3xl font-black tracking-tight">Franco Chicken</h1>
+</div>
+<div class="text-left">
+<h2 class="text-3xl font-black text-slate-900 dark:text-white mb-2">Welcome Back</h2>
+<p class="text-slate-500 dark:text-slate-400">Please enter your details to sign in.</p>
+</div>
+<form class="space-y-6">
+
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="email">Email Address</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-4 bg-white dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400 dark:text-white" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300" for="password">Password</label>
+<a class="text-sm font-semibold text-primary hover:text-primary/80 transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">lock</span>
+</div>
+<input class="block w-full pl-11 pr-12 py-4 bg-white dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-slate-400 dark:text-white" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+
+<div class="flex items-center">
+<input class="h-5 w-5 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary/30 transition-all cursor-pointer bg-white dark:bg-background-dark" id="remember-me" type="checkbox"/>
+<label class="ml-3 block text-sm text-slate-600 dark:text-slate-400 cursor-pointer" for="remember-me">
+                            Keep me logged in
+                        </label>
+</div>
+
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-primary/20 transform active:scale-[0.98] flex items-center justify-center gap-2" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+
+<div class="relative flex items-center py-4">
+<div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+<span class="flex-shrink mx-4 text-slate-400 text-sm font-medium">or continue with</span>
+<div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-3 px-4 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">
+<img alt="Google logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr4Qtv0lWXUxcTItfzTdTa5kbnIM1mL8xVTMzL9Bu567yPoSUS0Mm53Kx_akkBZtj68_cVcR0KCMkWzh72oRSA1tedoQvkNrF-pWY1sx-3dgCMuwSS2TdPijaJx0YC5sSidmHdxzk8UkfteiS9mNDvTl5dhWdO0xqsZ1-_uYIuGeuen95dtU8BcvZ0hhlpS8KMKdfSaw7CG6rlqvA_rsxHMI7spN2vt3SMW9agLhey02v7C1OP3FH54fljzXtVHAmnrFJvEh3dPiA"/>
+<span class="text-sm font-semibold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-3 px-4 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" type="button">
+<img alt="Facebook logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHLPPvhfv3WV4r7skLuN1YDJDI51gJKwNCKNsauxTBRI_nHLbygaiWinnUK_M62aIaCgT0Sm4ZL61TVhAUEB2F92ccAqk6ViGum_GODbSs6GQb61abos5SyUEbW6MtxXFaxADccgUIZ3-C2qNrD8meOABNUv17FJioF-otNOroeTfswTbwqKzQI-IVV5YyI9dF19SRclgLg_Adup_ARbAsatPNcN8wmpwpNLPtQVVCtCKIZfgAIwruR3iyn7izJRn0IiVHA55yzOQ"/>
+<span class="text-sm font-semibold">Facebook</span>
+</button>
+</div>
+</form>
+
+<p class="text-center text-slate-600 dark:text-slate-400 mt-8">
+                    Don't have an account? 
+                    <a class="text-primary font-bold hover:underline underline-offset-4 ml-1" href="#">Create an Account</a>
+</p>
+</div>
+</div>
+</div>
+<script>
+    
+    const loginForm = document.querySelector('form');
+
+    loginForm.addEventListener('submit', async (e) => {
+        
+        e.preventDefault(); 
+
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            
+            const response = await fetch('http://localhost:8080/api/usuarios/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ 
+                    email: email, 
+                    password: password 
+                })
+            });
+
+            
+            if (response.ok) {
+                const usuario = await response.json();
+                
+                
+                localStorage.setItem('usuarioActivo', JSON.stringify(usuario));
+
+                
+                if (usuario.rol === 'CLIENTE') {
+                    window.location.href = 'menu.html'; 
+                } else if (usuario.rol === 'ADMIN') {
+                    window.location.href = 'admin.html'; 
+                } else if (usuario.rol === 'DELIVERY') {
+                    window.location.href = 'delivery.html'; 
+                }
+                
+            } else {
+                
+                alert('Correo o contraseña incorrectos. Por favor, intenta de nuevo.');
+            }
+            
+        } catch (error) {
+            console.error('Error de conexión:', error);
+            alert('No se pudo conectar con el servidor. Verifica que Spring Boot esté en "Play".');
+        }
+    });
+</script>
+</body></html>
