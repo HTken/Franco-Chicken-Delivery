@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-
-<html class="dark" lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -25,202 +25,347 @@
             },
         }
     </script>
-<style>
-        body {
-            font-family: "Be Vietnam Pro", sans-serif;
-        }
-    </style>
+    <title>Mis Pedidos | Franco Chicken</title>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-20 md:pb-0 font-display transition-colors duration-300">
 <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
-<div class="layout-container flex h-full grow flex-col">
+    
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 md:px-10 lg:px-40 bg-background-light dark:bg-background-dark sticky top-0 z-40 transition-colors duration-300">
+        <div tabindex="0" class="flex items-center gap-3 text-primary cursor-pointer focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-lg p-1" onclick="window.location.href='menu.html'" onkeydown="if(event.key === 'Enter') window.location.href='menu.html'">
+            <img src="imagenes/logo.jpg" alt="Franco Chicken Logo" class="w-10 h-10 object-cover rounded-full border border-primary/20 shadow-sm" />
+            <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Franco Chicken</h2>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <button onclick="window.location.href='carrito.html'" class="relative flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
+            </button>
+            
+            <div tabindex="0" class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-primary/10 p-1.5 rounded-full transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50" onclick="window.location.href='perfil.html'" onkeydown="if(event.key === 'Enter') window.location.href='perfil.html'">
+                <span id="user-name" class="text-sm font-medium hidden md:block">Cliente</span>
+                <div class="h-8 w-8 rounded-full bg-primary/20 border border-primary/30 overflow-hidden">
+                    <img id="menu-avatar-img" alt="Profile" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?&w=100&h=100&q=80&auto=format&fit=crop" class="w-full h-full object-cover"/>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 md:px-10 lg:px-40 bg-background-light dark:bg-background-dark sticky top-0 z-50">
-<div class="flex items-center gap-4 text-primary">
-<div class="size-6">
-<span class="material-symbols-outlined text-3xl">restaurant</span>
-</div>
-<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Franco Chicken</h2>
-</div>
-<div class="flex gap-3">
-<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
-<span class="material-symbols-outlined">shopping_cart</span>
-</button>
-<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary text-white hover:bg-primary/90 transition-colors">
-<span class="material-symbols-outlined">person</span>
-</button>
-</div>
-</header>
-<main class="flex flex-1 justify-center py-5">
-<div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4">
+    <main class="flex flex-1 justify-center py-5">
+        <div class="layout-content-container flex flex-col max-w-[960px] flex-1 px-4">
+            <div class="flex flex-col gap-1 mb-6">
+                <h1 class="text-2xl font-bold">Mis Pedidos</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Gestiona y repite tus pedidos favoritos</p>
+            </div>
 
-<div class="flex flex-col gap-1 mb-6">
-<h1 class="text-2xl font-bold">Mis Pedidos</h1>
-<p class="text-slate-500 dark:text-slate-400 text-sm">Gestiona y repite tus pedidos favoritos</p>
-</div>
+            <div class="mb-6">
+                <div class="flex border-b border-primary/10 gap-8">
+                    <button id="tab-encurso" onclick="filtrarPedidos('curso')" class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-3 pt-2 font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg">
+                        En curso
+                    </button>
+                    <button id="tab-historial" onclick="filtrarPedidos('historial')" class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg">
+                        Historial
+                    </button>
+                </div>
+            </div>
 
-<div class="mb-6">
-<div class="flex border-b border-primary/10 gap-8">
-<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
-<span class="text-sm font-bold">En curso</span>
-</a>
-<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-3 pt-2" href="#">
-<span class="text-sm font-bold">Historial</span>
-</a>
-<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary transition-colors" href="#">
-<span class="text-sm font-bold">Cancelados</span>
-</a>
-</div>
-</div>
+            <div id="orders-container" class="flex flex-col gap-4">
+                <p class="text-center text-slate-500 mt-10">Cargando tus pedidos...</p>
+            </div>
+        </div>
+    </main>
 
-<div class="flex flex-col gap-4">
-
-<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm hover:border-primary/20 transition-all">
-<div class="flex flex-[2_2_0px] flex-col gap-4">
-<div class="flex justify-between items-start">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">Entregado</span>
-<span class="text-slate-400 dark:text-slate-500 text-xs">• 12 May, 2024 - 20:15</span>
-</div>
-<p class="text-lg font-bold leading-tight">Pedido #8291</p>
-<p class="text-slate-600 dark:text-slate-400 text-sm">1/4 Pollo + Papas + Ensalada + Inka Kola 500ml</p>
-</div>
-<div class="text-right">
-<p class="text-primary font-bold text-lg">S/ 24.90</p>
-</div>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
-<span class="material-symbols-outlined text-lg">replay</span>
-<span>Repetir Pedido</span>
-</button>
-<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
-<span class="material-symbols-outlined text-lg">description</span>
-</button>
-</div>
-</div>
-<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Grilled rotisserie chicken with french fries and salad" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC1jfqvyk7HvOATdGweEwSbmiJUXye7RBDRZnd0wSJafTxdv676tj2IvpUBX0Dt5rEfGW8slCYwSxTEXeChKkK4SVQQ9bdWXtsgimHswL60vztUCgWyePV6kabQMpsq8JFCiGFStTIaJWBEGXpW2r77so0bwInhIKCKPmdZBekM4pO7PViJS8PqDnLRIL6_plfbdw9IEzBdjWQaaE_0_tTcQHqFPjK6Gn1jZwyfIbOkt56AA_t-TLIoieWThcR_B8DulG2j7Lbj1aw");'></div>
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex justify-between items-center z-30 transition-colors duration-300">
+        <button onclick="window.location.href='menu.html'" class="flex flex-col items-center gap-1 text-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined">restaurant_menu</span>
+            <span class="text-[10px] font-bold">Menú</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-primary focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">receipt_long</span>
+            <span class="text-[10px] font-bold">Pedidos</span>
+        </button>
+        <button onclick="window.location.href='perfil.html'" class="flex flex-col items-center gap-1 text-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-bold">Perfil</span>
+        </button>
+    </div>
 </div>
 
-<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm hover:border-primary/20 transition-all">
-<div class="flex flex-[2_2_0px] flex-col gap-4">
-<div class="flex justify-between items-start">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">Entregado</span>
-<span class="text-slate-400 dark:text-slate-500 text-xs">• 05 May, 2024 - 13:40</span>
-</div>
-<p class="text-lg font-bold leading-tight">Pedido #7150</p>
-<p class="text-slate-600 dark:text-slate-400 text-sm">1/2 Pollo + Papas XXL + 2 Cremas Extra</p>
-</div>
-<div class="text-right">
-<p class="text-primary font-bold text-lg">S/ 42.50</p>
-</div>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
-<span class="material-symbols-outlined text-lg">replay</span>
-<span>Repetir Pedido</span>
-</button>
-<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
-<span class="material-symbols-outlined text-lg">description</span>
-</button>
-</div>
-</div>
-<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Half roast chicken platter with crispy potatoes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpEmTGGfJOr8yvIJl8AcIGHE4jJdtYTIKbIidtol-gYLVO2ju9ccvW7HyVGHqqXlpUrOup82S293koAqHhS-82T0IH6yjo0g2Oai7udkh21LrgrUI-c1VMMxRbdg-OMu8pmLP9nNh_WdbvK78ejuZsIxnyaKZa5KAO6Hsgj9H32m1d51qXmUrAPSLrTOXqU3VMdZLrlrwZovGGAwHV9lx-ah3g4GVf3WdpY_gOngM53uGTSXVkS-cU_R2IIGgOd7KRt94lWkwRiXA");'></div>
-</div>
-
-<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-primary/5 dark:bg-primary/10 p-5 border border-primary/30 shadow-sm relative overflow-hidden">
-<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
-<div class="flex flex-[2_2_0px] flex-col gap-4">
-<div class="flex justify-between items-start">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary text-white">En Camino</span>
-<span class="text-slate-400 dark:text-slate-500 text-xs">• Hoy - 19:45</span>
-</div>
-<p class="text-lg font-bold leading-tight">Pedido #9012</p>
-<p class="text-slate-600 dark:text-slate-400 text-sm">Mostrito Franco + Porción de Arroz Chaufa</p>
-</div>
-<div class="text-right">
-<p class="text-primary font-bold text-lg">S/ 28.00</p>
-</div>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary/20 text-primary border border-primary/30 gap-2 text-sm font-bold">
-<span class="material-symbols-outlined text-lg">location_on</span>
-<span>Rastrear Pedido</span>
-</button>
-</div>
-</div>
-<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Fried chicken and fried rice typical peruvian combo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4BxepWp1Qsu7XWEwxXpRCE1qcrokN0MXjukeGdRmSQ-4DcmPcsoCusM4EoU5aXcPeQ2_WX7a-iQR50mEBng17xfyCeaYTrX8dGSvzRvJLI2W5kdChUfq-z9QPLMpQdDoG8oOAf2IpteM19kln4a7qF7b38Qnn6-T0iB66y8ZfIQSXjPY-mE3Jw2dJaG8ciOJuaTKK6o6T2qxqs3O7J-ShjHNBEdp6vBkWWM_zxhZKlmAEnemYum3a9zYQPzoGOch_iBs96lBLtbo");'></div>
+<div id="modal-rastreo" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity">
+    <div class="bg-white dark:bg-background-dark w-full max-w-md rounded-3xl shadow-2xl overflow-hidden transform transition-all border border-slate-200 dark:border-slate-800 m-4">
+        <div class="bg-primary p-6 text-center relative">
+            <button onclick="cerrarModalRastreo()" class="absolute top-4 right-4 text-white/80 hover:text-white bg-black/10 hover:bg-black/20 rounded-full p-1 transition-colors focus:outline-none focus:ring-4 focus:ring-white">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <span class="material-symbols-outlined text-white text-5xl mb-2">moped</span>
+            <h3 class="text-white text-xl font-bold">Estado de tu Pedido</h3>
+            <p id="modal-pedido-id" class="text-white/80 text-sm font-medium">Orden #000</p>
+        </div>
+        <div class="p-8">
+            <div class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-4 space-y-8">
+                <div class="relative pl-8">
+                    <div id="step-1-icon" class="absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark bg-slate-200 dark:bg-slate-700 flex items-center justify-center transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-slate-500">receipt_long</span>
+                    </div>
+                    <h4 id="step-1-text" class="text-lg font-bold text-slate-500 dark:text-slate-400">Pedido Recibido</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-500">Estamos confirmando los detalles.</p>
+                </div>
+                <div class="relative pl-8">
+                    <div id="step-2-icon" class="absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark bg-slate-200 dark:bg-slate-700 flex items-center justify-center transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-slate-500">skillet</span>
+                    </div>
+                    <h4 id="step-2-text" class="text-lg font-bold text-slate-500 dark:text-slate-400">Preparando</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-500">El pollito está en la brasa.</p>
+                </div>
+                <div class="relative pl-8">
+                    <div id="step-3-icon" class="absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark bg-slate-200 dark:bg-slate-700 flex items-center justify-center transition-colors">
+                        <span class="material-symbols-outlined text-[16px] text-slate-500">two_wheeler</span>
+                    </div>
+                    <h4 id="step-3-text" class="text-lg font-bold text-slate-500 dark:text-slate-400">En Camino</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-500">Tu repartidor va volando hacia ti.</p>
+                </div>
+            </div>
+            <button onclick="cerrarModalRastreo()" class="mt-10 w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold py-3 rounded-xl transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50">
+                Entendido
+            </button>
+        </div>
+    </div>
 </div>
 
-<div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl bg-white dark:bg-primary/5 p-5 border border-primary/5 shadow-sm opacity-80">
-<div class="flex flex-[2_2_0px] flex-col gap-4">
-<div class="flex justify-between items-start">
-<div class="flex flex-col gap-1">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-500/10 text-slate-500 border border-slate-500/20">Entregado</span>
-<span class="text-slate-400 dark:text-slate-500 text-xs">• 28 Abr, 2024 - 12:30</span>
-</div>
-<p class="text-lg font-bold leading-tight">Pedido #6542</p>
-<p class="text-slate-600 dark:text-slate-400 text-sm">1 Pollo Entero + Papas Familiares + Ensalada Familiar</p>
-</div>
-<div class="text-right">
-<p class="text-primary font-bold text-lg">S/ 72.00</p>
-</div>
-</div>
-<div class="flex gap-2">
-<button class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95">
-<span class="material-symbols-outlined text-lg">replay</span>
-<span>Repetir Pedido</span>
+<button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 bg-blue-600 text-white p-3 rounded-full shadow-2xl z-50 hover:bg-blue-700 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-400">
+    <span class="material-symbols-outlined text-3xl">accessibility_new</span>
 </button>
-<button class="flex items-center justify-center rounded-lg h-10 w-10 border border-primary/20 text-slate-600 dark:text-slate-300 hover:bg-primary/5">
-<span class="material-symbols-outlined text-lg">description</span>
-</button>
-</div>
-</div>
-<div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" data-alt="Full family chicken rotisserie combo with sides" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjNaA-eNL7JGS3mRsQBpZlNUWPsfxKMjH-1yun8ws4gfJQ7owf5n_p5wnEWyo38vtzRBbOqwkOVVPyaqzhwlwpXgvQXU13t_f3OJzXMcwwal1OsQnsXluIusphP1kNnWk7DjKDOX1Cuvn2zoC2PgZ8QSWR38r_nDun6_kM922ZyzOrZ2foVWO4th_w7izyFiZ_ZpvZukfYboyFcI_U0KWpycizUsnTUnXLV0QrreUF0-7QUrEbwYgEpEGnQYFOxWbhqI7ZYe0bMYg");'></div>
-</div>
-</div>
 
-<div class="mt-10 p-6 rounded-xl bg-primary/10 border border-primary/20 flex flex-col md:flex-row items-center gap-6">
-<div class="size-12 rounded-full bg-primary flex items-center justify-center text-white shrink-0">
-<span class="material-symbols-outlined text-2xl">support_agent</span>
-</div>
-<div class="flex-1 text-center md:text-left">
-<h3 class="font-bold text-lg">¿Necesitas ayuda con un pedido?</h3>
-<p class="text-slate-600 dark:text-slate-400 text-sm">Si tienes algún problema con tu entrega o los productos, nuestro equipo está listo para ayudarte.</p>
-</div>
-<button class="px-6 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-sm whitespace-nowrap">
-                            Contactar Soporte
-                        </button>
-</div>
-</div>
-</main>
+<div id="panel-accesibilidad" class="fixed bottom-40 right-4 md:bottom-24 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+    <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+        <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+        <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1">
+            <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+    </div>
+    
+    <div class="mb-5">
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+        <div class="flex gap-2">
+            <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                A-
+            </button>
+            <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+            <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                A+
+            </button>
+        </div>
+    </div>
 
-<div class="md:hidden fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex justify-between items-center z-50">
-<button class="flex flex-col items-center gap-1 text-slate-400">
-<span class="material-symbols-outlined">restaurant_menu</span>
-<span class="text-[10px] font-bold">Menú</span>
-</button>
-<button class="flex flex-col items-center gap-1 text-primary">
-<span class="material-symbols-outlined">receipt_long</span>
-<span class="text-[10px] font-bold">Pedidos</span>
-</button>
-<button class="flex flex-col items-center gap-1 text-slate-400">
-<span class="material-symbols-outlined">local_offer</span>
-<span class="text-[10px] font-bold">Promos</span>
-</button>
-<button class="flex flex-col items-center gap-1 text-slate-400">
-<span class="material-symbols-outlined">person</span>
-<span class="text-[10px] font-bold">Perfil</span>
-</button>
+    <div class="mb-2">
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+        <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+            <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+            <span id="texto-tema">Modo Claro</span>
+        </button>
+    </div>
 </div>
+<script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+    }
 
-<div class="h-20 md:hidden"></div>
-</div>
-</div>
-</body></html>
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
+
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || JSON.parse(sessionStorage.getItem('usuarioActivo'));
+    
+    if (!usuarioActivo || usuarioActivo.rol !== 'CLIENTE') {
+        window.location.href = 'index.html';
+    } else {
+        const spanNombre = document.getElementById('user-name');
+        if (spanNombre) {
+            spanNombre.innerText = usuarioActivo.nombre.split(' ')[0]; 
+        }
+
+        const idUsuario = usuarioActivo.id || usuarioActivo.idUsuario;
+        const imagenGuardada = localStorage.getItem('fotoPerfil_' + idUsuario);
+        if (imagenGuardada) {
+            const imgAvatar = document.getElementById('menu-avatar-img');
+            if (imgAvatar) {
+                imgAvatar.src = imagenGuardada;
+            }
+        }
+    }
+
+    function actualizarContador() {
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const total = carrito.reduce((suma, item) => suma + item.cantidad, 0);
+        document.getElementById('cart-count').innerText = total;
+    }
+    actualizarContador();
+
+    const ordersContainer = document.getElementById('orders-container');
+    let todosLosPedidos = []; 
+
+    async function cargarHistorial() {
+        try {
+            const idUsuario = usuarioActivo.id || usuarioActivo.idUsuario;
+            const response = await fetch(`http://localhost:8080/api/pedidos/cliente/${idUsuario}`);
+            todosLosPedidos = await response.json();
+            filtrarPedidos('curso');
+        } catch (error) {
+            console.error("Error al cargar historial:", error);
+            ordersContainer.innerHTML = '<p class="text-red-500 text-center py-10">Aún no tienes pedidos o hay un error de conexión.</p>';
+        }
+    }
+
+    window.filtrarPedidos = function(tipo) {
+        const tabEnCurso = document.getElementById('tab-encurso');
+        const tabHistorial = document.getElementById('tab-historial');
+        let pedidosFiltrados = [];
+
+        // Aseguramos que mantengan las clases de focus al cambiar de estado
+        if (tipo === 'curso') {
+            tabEnCurso.className = "flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-3 pt-2 font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg";
+            tabHistorial.className = "flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg";
+            pedidosFiltrados = todosLosPedidos.filter(p => p.estado !== 'ENTREGADO');
+        } else {
+            tabHistorial.className = "flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-3 pt-2 font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg";
+            tabEnCurso.className = "flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2 hover:text-primary font-bold transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-t-lg";
+            pedidosFiltrados = todosLosPedidos.filter(p => p.estado === 'ENTREGADO');
+        }
+
+        dibujarPedidos(pedidosFiltrados, tipo);
+    };
+
+    function dibujarPedidos(pedidos, tipo) {
+        ordersContainer.innerHTML = '';
+        if (pedidos.length === 0) {
+            ordersContainer.innerHTML = `<p class="text-center text-slate-500 mt-10">No tienes pedidos ${tipo === 'curso' ? 'en curso' : 'en tu historial'}.</p>`;
+            return;
+        }
+        pedidos.sort((a, b) => b.id - a.id);
+        pedidos.forEach(pedido => {
+            let resumenProductos = pedido.detalles.map(det => `${det.cantidad}x ${det.producto.nombre}`).join(' + ');
+            let imagenPedido = 'https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?auto=format&fit=crop&q=80&w=800';
+            if (pedido.detalles.length > 0 && pedido.detalles[0].producto.imagenUrl) {
+                imagenPedido = pedido.detalles[0].producto.imagenUrl;
+            }
+            
+            let colorEstado = 'bg-primary text-white'; 
+            if(pedido.estado === 'ENTREGADO') colorEstado = 'bg-green-500/10 text-green-600 border border-green-500/20';
+            if(pedido.estado === 'PREPARANDO') colorEstado = 'bg-amber-500/10 text-amber-600 border border-amber-500/20';
+            if(pedido.estado === 'EN_CAMINO') colorEstado = 'bg-blue-500/10 text-blue-600 border border-blue-500/20';
+
+            let fechaFormateada = new Date(pedido.fechaPedido).toLocaleString('es-PE', { day: '2-digit', month: 'short', hour: '2-digit', minute:'2-digit' });
+
+            const tarjetaHTML = `
+            <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-xl ${pedido.estado !== 'ENTREGADO' ? 'bg-primary/5 dark:bg-primary/10 border-primary/30' : 'bg-white dark:bg-primary/5 border-primary/5'} p-5 border shadow-sm relative overflow-hidden transition-all hover:border-primary/50">
+                ${pedido.estado !== 'ENTREGADO' ? '<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>' : ''}
+                <div class="flex flex-[2_2_0px] flex-col gap-4">
+                    <div class="flex justify-between items-start">
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${colorEstado}">${pedido.estado}</span>
+                                <span class="text-slate-400 dark:text-slate-500 text-xs">• ${fechaFormateada}</span>
+                            </div>
+                            <p class="text-lg font-bold leading-tight mt-1">Pedido #${pedido.id}</p>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">${resumenProductos}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-primary font-bold text-lg">S/ ${pedido.total.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        ${pedido.estado === 'ENTREGADO' ? `
+                            <button onclick="repetirPedido(${pedido.id})" class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white gap-2 text-sm font-bold transition-transform active:scale-95 shadow-md shadow-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                                <span class="material-symbols-outlined text-lg">restaurant</span> Pedir de nuevo
+                            </button>
+                        ` : `
+                            <button onclick="abrirModalRastreo(${pedido.id}, '${pedido.estado}')" class="flex-1 md:flex-none flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary/20 text-primary border border-primary/30 gap-2 text-sm font-bold hover:bg-primary/30 transition-colors animate-pulse focus:outline-none focus:ring-4 focus:ring-primary/50">
+                                <span class="material-symbols-outlined text-lg">location_on</span> Rastrear
+                            </button>
+                        `}
+                    </div>
+                </div>
+                <div class="w-full md:w-48 h-32 md:h-auto bg-center bg-no-repeat bg-cover rounded-lg shrink-0" style="background-image: url('${imagenPedido}');"></div>
+            </div>
+            `;
+            ordersContainer.innerHTML += tarjetaHTML;
+        });
+    }
+
+    window.repetirPedido = function(pedidoId) {
+        const pedidoAnterior = todosLosPedidos.find(p => p.id === pedidoId);
+        if (!pedidoAnterior) return;
+        const nuevoCarrito = pedidoAnterior.detalles.map(det => {
+            return {
+                productoId: det.producto.id || det.producto.idProducto,
+                nombre: det.producto.nombre,
+                precio: det.precioUnitario,
+                cantidad: det.cantidad
+            };
+        });
+        localStorage.setItem('carrito', JSON.stringify(nuevoCarrito));
+        window.location.href = 'carrito.html';
+    };
+
+    window.abrirModalRastreo = function(id, estado) {
+        document.getElementById('modal-pedido-id').innerText = `Orden #${id}`;
+        const grisIcono = "bg-slate-200 dark:bg-slate-700";
+        const grisTexto = "text-slate-500 dark:text-slate-400";
+        const naranjaIcono = "bg-primary text-white border-primary shadow-lg shadow-primary/40";
+        const naranjaTexto = "text-primary dark:text-primary";
+        for(let i=1; i<=3; i++){
+            document.getElementById(`step-${i}-icon`).className = `absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark flex items-center justify-center transition-all duration-500 ${grisIcono}`;
+            document.getElementById(`step-${i}-icon`).children[0].className = `material-symbols-outlined text-[16px] text-slate-500`;
+            document.getElementById(`step-${i}-text`).className = `text-lg font-bold transition-colors ${grisTexto}`;
+        }
+        setTimeout(() => { 
+            document.getElementById('step-1-icon').className = `absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark flex items-center justify-center transition-all duration-500 ${naranjaIcono}`;
+            document.getElementById('step-1-icon').children[0].className = `material-symbols-outlined text-[16px] text-white`;
+            document.getElementById('step-1-text').className = `text-lg font-bold transition-colors ${naranjaTexto}`;
+            if (estado === 'PREPARANDO' || estado === 'EN_CAMINO') {
+                document.getElementById('step-2-icon').className = `absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark flex items-center justify-center transition-all duration-500 ${naranjaIcono}`;
+                document.getElementById('step-2-icon').children[0].className = `material-symbols-outlined text-[16px] text-white`;
+                document.getElementById('step-2-text').className = `text-lg font-bold transition-colors ${naranjaTexto}`;
+            }
+            if (estado === 'EN_CAMINO') {
+                document.getElementById('step-3-icon').className = `absolute -left-[17px] top-0 size-8 rounded-full border-4 border-white dark:border-background-dark flex items-center justify-center transition-all duration-500 ${naranjaIcono}`;
+                document.getElementById('step-3-icon').children[0].className = `material-symbols-outlined text-[16px] text-white`;
+                document.getElementById('step-3-text').className = `text-lg font-bold transition-colors ${naranjaTexto}`;
+            }
+        }, 100);
+        document.getElementById('modal-rastreo').classList.remove('hidden');
+    }
+
+    window.cerrarModalRastreo = function() {
+        document.getElementById('modal-rastreo').classList.add('hidden');
+    }
+    cargarHistorial();
+</script>
+</body>
+</html>

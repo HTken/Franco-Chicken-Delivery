@@ -9,5 +9,7 @@ public class PedidoRequest {
     private String direccionEntrega;
     private String latitud;
     private String longitud;
-    private List<DetalleRequest> detalles; 
+    private List<DetalleRequest> detalles;
+
+    private String metodoPago;
 }

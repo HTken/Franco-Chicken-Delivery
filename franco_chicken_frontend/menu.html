@@ -27,31 +27,36 @@
     </script>
     <title>Franco Chicken - La Carta</title>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
-    <header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20">
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen relative transition-colors duration-300">
+    <header class="sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <div class="bg-primary p-1.5 rounded-lg">
-                        <span class="material-symbols-outlined text-white">restaurant</span>
-                    </div>
+                
+                <div tabindex="0" class="flex items-center gap-3 flex-shrink-0 cursor-pointer focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-lg p-1" onclick="window.location.href='menu.html'" onkeydown="if(event.key === 'Enter') window.location.href='menu.html'">
+                    <img src="imagenes/logo.jpg" alt="Franco Chicken Logo" class="w-10 h-10 object-cover rounded-full border border-primary/20 shadow-sm" />
                     <h1 class="text-xl font-bold tracking-tight hidden sm:block">Franco Chicken</h1>
                 </div>
+
                 <div class="flex-1 max-w-md">
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <span class="material-symbols-outlined text-slate-400 text-sm">search</span>
                         </div>
-                        <input id="search-input" class="block w-full pl-10 pr-3 py-2 border-none bg-slate-100 dark:bg-primary/10 rounded-xl focus:ring-2 focus:ring-primary text-sm placeholder-slate-500 dark:placeholder-slate-400" placeholder="Buscar un platillo..." type="text"/>
+                        <input id="search-input" class="block w-full pl-10 pr-3 py-2 border-none bg-slate-100 dark:bg-primary/10 rounded-xl focus:outline-none focus:ring-4 focus:ring-primary/50 text-sm placeholder-slate-500 dark:placeholder-slate-400 dark:text-white transition-all" placeholder="Buscar un platillo..." type="text"/>
                     </div>
                 </div>
+                
                 <div class="flex items-center gap-3">
-                    <button class="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-primary/20 rounded-full transition-colors">
+                    <button onclick="window.location.href='pedidos.html'" class="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-primary/20 rounded-full transition-colors active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
                         <span class="material-symbols-outlined">shopping_cart</span>
                         <span id="cart-count" class="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
                     </button>
-                    <div class="h-8 w-8 rounded-full bg-primary/20 border border-primary/30 overflow-hidden">
-                        <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNrrYDCwAwNWDfRvhZ9Bv8jsOXBI7xSIi2PYjltjEHWsIxTXMGvE5_zhoODrHs4PE7tRtJt_8QuJhQ-hPdEQee0xjGmXNIa0tJKCsKQZsLDZMwei51bOCw_wWsbCigezjlYWGI5LHyFIhMPnSYQIiNZXxGch9kC5XCUQPHSQ9UIlh09p-LY5GUqc-t-sa6wxCimySIZIjHgulgw2baUo1MfKb7Aj7UlsVUH15z39WIFQrZT7zNEhrZzMguK7kfdaMwOGlwpgViDIo"/>
+                    
+                    <div tabindex="0" class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 dark:hover:bg-primary/10 p-1.5 rounded-full transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50" onclick="window.location.href='perfil.html'" onkeydown="if(event.key === 'Enter') window.location.href='perfil.html'">
+                        <span id="user-name" class="text-sm font-medium hidden md:block">Cliente</span>
+                        <div class="h-8 w-8 rounded-full bg-primary/20 border border-primary/30 overflow-hidden">
+                            <img id="menu-avatar-img" alt="Profile" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?&w=100&h=100&q=80&auto=format&fit=crop" class="w-full h-full object-cover"/>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -59,135 +64,232 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <section class="mb-12">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-bold">Recomendaciones del Chef</h2>
-                <a class="text-primary text-sm font-semibold hover:underline" href="#">Ver todo</a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="group relative bg-slate-50 dark:bg-primary/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-primary/10 hover:border-primary transition-all shadow-sm">
-                    <div class="h-48 w-full overflow-hidden">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmBF_ldiwJtrC2eHaqYuRX0Z77V6fPjere4F08pCA_83097bo9zzw9eTjc6UXIUgf6q77wgHuWnDVJ5FCeFwwpJEB-nqrRqYEUYMjYJ3vA-DST764EHF2EhsSz5hYEYw7whsQW5my2uoDDmheZ3AMbDWmjYMZO0qPvliYR1L-45_A9oJdI1sMGfpYcdam3GzRuoRShMNfYk1PCW10uHuyyQA7xk5QVCmNNxWn3fjZAM5E9i5ABQvHV6QvNzsv09s_IsylpQXawoEI"/>
-                    </div>
-                    <div class="p-5">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-lg font-bold">Combo Familiar Franco</h3>
-                            <span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">Popular</span>
-                        </div>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Pollo entero, papas grandes, ensalada clásica y gaseosa 1.5L.</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-xl font-bold text-primary">S/ 65.90</span>
-                            <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors">
-                                <span class="material-symbols-outlined text-sm">add</span> Agregar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                </div>
-        </section>
-
-        <nav class="flex overflow-x-auto pb-4 mb-8 gap-4 no-scrollbar">
-            <button class="flex-shrink-0 bg-primary text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg shadow-primary/20">Combos</button>
-            <button class="flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2 rounded-full font-bold text-sm hover:bg-primary/20 transition-colors">Pollo Solo</button>
-            <button class="flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2 rounded-full font-bold text-sm hover:bg-primary/20 transition-colors">Guarniciones</button>
+        
+        <nav id="category-nav" class="flex overflow-x-auto pb-4 mb-8 gap-3 no-scrollbar border-b border-slate-100 dark:border-slate-800">
+            <button onclick="filtrarPorCategoria(this, '')" class="cat-btn flex-shrink-0 bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-lg shadow-primary/20 active-cat focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark transition-all">Todos</button>
+            <button onclick="filtrarPorCategoria(this, 'Combos')" class="cat-btn flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark transition-all">Combos</button>
+            <button onclick="filtrarPorCategoria(this, 'Pollo solo')" class="cat-btn flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark transition-all">Pollo Solo</button>
+            <button onclick="filtrarPorCategoria(this, 'Guarniciones')" class="cat-btn flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark transition-all">Guarniciones</button>
+            <button onclick="filtrarPorCategoria(this, 'Bebidas')" class="cat-btn flex-shrink-0 bg-slate-100 dark:bg-primary/10 text-slate-600 dark:text-slate-300 px-6 py-2.5 rounded-full font-bold text-sm hover:bg-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50 focus:ring-offset-2 dark:focus:ring-offset-background-dark transition-all">Bebidas</button>
         </nav>
 
-        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            </div>
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pb-20">
+            <p class="text-slate-500 col-span-full text-center py-10">Cargando la carta...</p>
+        </div>
     </main>
 
-    <div class="fixed bottom-6 inset-x-4 md:hidden">
-        <button class="w-full bg-primary text-white py-4 rounded-2xl font-bold flex items-center justify-between px-6 shadow-2xl shadow-primary/40">
+    <div class="fixed bottom-6 inset-x-4 md:hidden z-30">
+        <button onclick="window.location.href='pedidos.html'" class="w-full bg-primary text-white py-4 rounded-2xl font-bold flex items-center justify-between px-6 shadow-2xl shadow-primary/40 active:scale-95 transition-transform focus:outline-none focus:ring-4 focus:ring-white">
             <div class="flex items-center gap-3">
                 <span class="material-symbols-outlined">shopping_basket</span>
                 <span>Mi Pedido</span>
             </div>
+            <span id="cart-count-mobile" class="bg-white text-primary rounded-full size-6 flex items-center justify-center text-xs font-bold">0</span>
         </button>
     </div>
 
-    <script>
-        const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo'));
-        if (!usuarioActivo) {
-            window.location.href = 'index.html'; 
-        }
+    <button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 bg-blue-600 text-white p-3 rounded-full shadow-2xl z-50 hover:bg-blue-700 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-400">
+        <span class="material-symbols-outlined text-3xl">accessibility_new</span>
+    </button>
 
-        const gridProductos = document.getElementById('product-grid');
-        const searchInput = document.getElementById('search-input');
-        const cartCount = document.getElementById('cart-count');
+    <div id="panel-accesibilidad" class="fixed bottom-40 right-4 md:bottom-24 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+            <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
         
-        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        <div class="mb-5">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+            <div class="flex gap-2">
+                <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform">
+                    A-
+                </button>
+                <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+                <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform">
+                    A+
+                </button>
+            </div>
+        </div>
 
-        async function cargarProductos(palabraClave = '') {
-            try {
-                let url = 'http://localhost:8080/api/productos';
-                if (palabraClave.trim() !== '') {
-                    url = `http://localhost:8080/api/productos/buscar?q=${palabraClave}`;
-                }
+        <div class="mb-2">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm">
+                <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+                <span id="texto-tema">Modo Claro</span>
+            </button>
+        </div>
+    </div>
+    <script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300); 
+        }
+    }
 
-                const response = await fetch(url);
-                const productos = await response.json();
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
 
-                dibujarProductos(productos);
-            } catch (error) {
-                console.error("Error al cargar la carta:", error);
-                gridProductos.innerHTML = '<p class="text-red-500 col-span-full">Error al conectar con el servidor.</p>';
-            }
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || JSON.parse(sessionStorage.getItem('usuarioActivo'));
+    
+    if (!usuarioActivo) {
+        window.location.href = 'index.html'; 
+    } else {
+        const spanNombre = document.getElementById('user-name');
+        if (spanNombre) {
+            spanNombre.innerText = usuarioActivo.nombre.split(' ')[0]; 
         }
 
-        function dibujarProductos(productos) {
-            gridProductos.innerHTML = ''; 
+        const idUsuario = usuarioActivo.id || usuarioActivo.idUsuario;
+        const imagenGuardada = localStorage.getItem('fotoPerfil_' + idUsuario);
+        if (imagenGuardada) {
+            const imgAvatar = document.getElementById('menu-avatar-img');
+            if (imgAvatar) {
+                imgAvatar.src = imagenGuardada;
+            }
+        }
+    }
 
-            if (productos.length === 0) {
-                gridProductos.innerHTML = '<p class="text-slate-500 col-span-full">No se encontraron platillos.</p>';
-                return;
+    const gridProductos = document.getElementById('product-grid');
+    const searchInput = document.getElementById('search-input');
+    const cartCount = document.getElementById('cart-count');
+    const cartCountMobile = document.getElementById('cart-count-mobile');
+    
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    let filtroCategoria = '';
+    
+    let productosEnMemoria = []; 
+
+    async function cargarProductos(palabraClave = '') {
+        try {
+            gridProductos.innerHTML = '<p class="text-slate-500 col-span-full text-center py-10">Buscando sabores...</p>';
+
+            let url = new URL('http://localhost:8080/api/productos');
+            if (palabraClave.trim() !== '') {
+                url = new URL('http://localhost:8080/api/productos/buscar');
+                url.searchParams.append('q', palabraClave);
             }
 
-            productos.forEach(prod => {
-                const tarjetaHTML = `
-                <div class="bg-slate-50 dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/10 overflow-hidden flex flex-col">
-                    <div class="relative h-40">
-                        <img class="w-full h-full object-cover" src="${prod.imagenUrl || 'https://via.placeholder.com/300x200?text=Sin+Foto'}" alt="${prod.nombre}"/>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <h4 class="font-bold text-sm mb-1">${prod.nombre}</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">${prod.descripcion || ''}</p>
-                        <div class="mt-auto flex items-center justify-between gap-2">
-                            <span class="font-bold text-primary">S/ ${prod.precio.toFixed(2)}</span>
-                            <button onclick="agregarAlCarrito(${prod.id}, '${prod.nombre}', ${prod.precio})" class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-1.5 rounded-lg transition-all">
-                                <span class="material-symbols-outlined text-base">add</span>
-                            </button>
-                        </div>
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("El servidor respondió con error: " + response.status);
+            
+            productosEnMemoria = await response.json();
+            aplicarFiltroLocal();
+            
+        } catch (error) {
+            console.error("Error al cargar la carta:", error);
+            gridProductos.innerHTML = '<p class="text-red-500 col-span-full text-center py-10 font-bold">¡Uy! No pudimos conectar con la cocina. Verifica tu backend.</p>';
+        }
+    }
+
+    function aplicarFiltroLocal() {
+        let productosFiltrados = productosEnMemoria;
+
+        if (filtroCategoria !== '') {
+            productosFiltrados = productosEnMemoria.filter(prod => {
+                if (!prod.categoria) return false;
+                return prod.categoria.trim().toUpperCase() === filtroCategoria.trim().toUpperCase();
+            });
+        }
+
+        dibujarProductos(productosFiltrados);
+    }
+
+    function dibujarProductos(productos) {
+        gridProductos.innerHTML = ''; 
+
+        if (productos.length === 0) {
+            gridProductos.innerHTML = '<p class="text-slate-500 col-span-full text-center py-10 font-medium">No encontramos platillos en esta categoría.</p>';
+            return;
+        }
+
+        productos.forEach(prod => {
+            const tarjetaHTML = `
+            <div class="bg-slate-50 dark:bg-primary/5 rounded-xl border border-slate-200 dark:border-primary/10 overflow-hidden flex flex-col group hover:border-primary/50 transition-all shadow-sm">
+                <div class="relative h-40 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${prod.imagenUrl || 'https://via.placeholder.com/300x200?text=Franco+Chicken'}" alt="${prod.nombre}"/>
+                </div>
+                <div class="p-4 flex-1 flex flex-col">
+                    <h4 class="font-bold text-sm mb-1 text-slate-900 dark:text-white">${prod.nombre}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 line-clamp-2 transition-all">${prod.descripcion || 'El auténtico sabor a la brasa.'}</p>
+                    <div class="mt-auto flex items-center justify-between gap-2">
+                        <span class="font-bold text-primary text-base">S/ ${prod.precio.toFixed(2)}</span>
+                        <button onclick="agregarAlCarrito(${prod.id}, '${prod.nombre}', ${prod.precio})" class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-lg transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                            <span class="material-symbols-outlined text-base">add_shopping_cart</span>
+                        </button>
                     </div>
                 </div>
-                `;
-                gridProductos.innerHTML += tarjetaHTML;
-            });
+            </div>
+            `;
+            gridProductos.innerHTML += tarjetaHTML;
+        });
+    }
+
+    window.filtrarPorCategoria = function(botonHtml, categoria) {
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.classList.remove('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20', 'active-cat');
+            btn.classList.add('bg-slate-100', 'dark:bg-primary/10', 'text-slate-600', 'dark:text-slate-300');
+        });
+        
+        botonHtml.classList.remove('bg-slate-100', 'dark:bg-primary/10', 'text-slate-600', 'dark:text-slate-300');
+        botonHtml.classList.add('bg-primary', 'text-white', 'shadow-lg', 'shadow-primary/20', 'active-cat');
+
+        filtroCategoria = categoria;
+        aplicarFiltroLocal(); 
+    }
+
+    window.agregarAlCarrito = function(id, nombre, precio) {
+        const itemExistente = carrito.find(item => item.productoId === id);
+        if (itemExistente) {
+            itemExistente.cantidad += 1;
+        } else {
+            carrito.push({ productoId: id, nombre: nombre, precio: precio, cantidad: 1 });
         }
-
-        window.agregarAlCarrito = function(id, nombre, precio) {
-            const itemExistente = carrito.find(item => item.productoId === id);
-            if (itemExistente) {
-                itemExistente.cantidad += 1;
-            } else {
-                carrito.push({ productoId: id, nombre: nombre, precio: precio, cantidad: 1 });
-            }
-            localStorage.setItem('carrito', JSON.stringify(carrito));
-            actualizarContador();
-        };
-
-        function actualizarContador() {
-            const total = carrito.reduce((suma, item) => suma + item.cantidad, 0);
-            if(cartCount) cartCount.innerText = total;
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                cargarProductos(e.target.value);
-            });
-        }
-
+        localStorage.setItem('carrito', JSON.stringify(carrito));
         actualizarContador();
-        cargarProductos();
-    </script>
+    };
+
+    function actualizarContador() {
+        const total = carrito.reduce((suma, item) => suma + item.cantidad, 0);
+        if(cartCount) cartCount.innerText = total;
+        if(cartCountMobile) cartCountMobile.innerText = total;
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            cargarProductos(e.target.value);
+        });
+    }
+
+    actualizarContador();
+    cargarProductos(); 
+</script>
 </body>
 </html>

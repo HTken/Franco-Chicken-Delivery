@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Recuperar Contraseña | Franco Chicken</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: { "display": ["Be Vietnam Pro", "sans-serif"] },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased flex items-center justify-center min-h-screen p-6 transition-colors duration-300 relative">
+
+    <div class="w-full max-w-md bg-white dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-2xl relative z-10">
+        <div class="flex flex-col items-center text-center mb-8">
+            <div class="bg-primary/10 p-4 rounded-full mb-4">
+                <span class="material-symbols-outlined text-primary text-4xl">mark_email_read</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white">Recuperar acceso</h2>
+            <p id="texto-instruccion" class="text-sm text-slate-500 mt-2">Ingresa tu correo para enviarte un código de 6 dígitos.</p>
+        </div>
+
+        <form id="form-recuperar" onsubmit="procesarRecuperacion(event)" class="space-y-6">
+            
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Correo registrado</label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">mail</span>
+                    </div>
+                    <input id="email-recuperar" class="block w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none" placeholder="correo@ejemplo.com" type="email" required/>
+                </div>
+            </div>
+
+            <div id="campos-nueva-clave" class="hidden space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <p class="text-xs text-emerald-500 font-bold text-center">¡Revisa tu bandeja de entrada o SPAM!</p>
+                
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">pin</span>
+                    </div>
+                    <input id="codigo-verificacion" class="block w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none tracking-widest font-bold text-center" placeholder="123456" type="text" maxlength="6"/>
+                </div>
+
+                <div class="relative group mt-4">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">key</span>
+                    </div>
+                    <input id="nueva-password" class="block w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all outline-none" placeholder="Escribe tu nueva contraseña" type="password"/>
+                </div>
+            </div>
+
+            <button id="btn-accion" type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-95 flex justify-center items-center gap-2 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                <span>Enviar Código</span>
+                <span id="spinner" class="hidden animate-spin material-symbols-outlined">progress_activity</span>
+            </button>
+            
+            <button type="button" onclick="window.location.href='index.html'" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold py-4 rounded-xl transition-all focus:outline-none focus:ring-4 focus:ring-slate-300 dark:focus:ring-slate-600">
+                Volver al Login
+            </button>
+        </form>
+    </div>
+
+    <button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-6 right-4 md:bottom-8 md:right-8 bg-orange-500 text-white p-3 rounded-full shadow-[0_0_20px_rgba(249,115,22,0.8)] z-50 hover:bg-orange-600 hover:scale-110 transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-orange-300">
+        <span class="material-symbols-outlined text-3xl">accessibility_new</span>
+    </button>
+
+    <div id="panel-accesibilidad" class="fixed bottom-24 right-4 md:bottom-24 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+            <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        
+        <div class="mb-5">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+            <div class="flex gap-2">
+                <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A-
+                </button>
+                <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+                <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A+
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+                <span id="texto-tema">Modo Claro</span>
+            </button>
+        </div>
+    </div>
+    <script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
+
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    let fase = 1; 
+
+    async function procesarRecuperacion(e) {
+        e.preventDefault();
+        const email = document.getElementById('email-recuperar').value;
+        const btnAccion = document.getElementById('btn-accion');
+        const spinner = document.getElementById('spinner');
+
+        if (fase === 1) {
+            spinner.classList.remove('hidden');
+            btnAccion.disabled = true;
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/usuarios/solicitar-recuperacion?email=${email}`, { method: 'POST' });
+                
+                if (response.ok) {
+                    document.getElementById('email-recuperar').readOnly = true;
+                    document.getElementById('email-recuperar').classList.add('opacity-50');
+                    document.getElementById('campos-nueva-clave').classList.remove('hidden');
+                    document.getElementById('texto-instruccion').innerText = "Ingresa el código que te enviamos.";
+                    btnAccion.querySelector('span').innerText = "Guardar Nueva Contraseña";
+                    fase = 2; 
+                } else {
+                    const errorMsg = await response.text();
+                    alert(errorMsg);
+                }
+            } catch (error) {
+                alert("Error conectando con el servidor. Verifica que Spring Boot esté prendido.");
+            } finally {
+                spinner.classList.add('hidden');
+                btnAccion.disabled = false;
+            }
+
+        } else if (fase === 2) {
+            const codigo = document.getElementById('codigo-verificacion').value;
+            const nuevaPassword = document.getElementById('nueva-password').value;
+
+            if (codigo.length !== 6) return alert("El código debe tener 6 dígitos.");
+            if (nuevaPassword.length < 4) return alert("La contraseña debe ser más larga.");
+
+            spinner.classList.remove('hidden');
+            btnAccion.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:8080/api/usuarios/restablecer-password', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, codigo: codigo, nuevaPassword: nuevaPassword })
+                });
+
+                if (response.ok) {
+                    alert("¡Contraseña actualizada con éxito! Ya puedes iniciar sesión.");
+                    window.location.href = 'index.html'; 
+                } else {
+                    const errorMsg = await response.text();
+                    alert(errorMsg);
+                }
+            } catch (error) {
+                alert("Error al guardar la contraseña.");
+            } finally {
+                spinner.classList.add('hidden');
+                btnAccion.disabled = false;
+            }
+        }
+    }
+</script>
+</body>
+</html>

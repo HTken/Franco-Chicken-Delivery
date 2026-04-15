@@ -38,6 +38,8 @@ public class PedidoService {
         pedido.setLatitud(request.getLatitud());
         pedido.setLongitud(request.getLongitud());
 
+        pedido.setMetodoPago(request.getMetodoPago());
+
         double totalCosto = 0.0;
         List<DetallePedido> listaDetalles = new ArrayList<>();
 
@@ -96,5 +98,7 @@ public class PedidoService {
         pedido.setEstado("EN_CAMINO");
         
         return pedidoRepository.save(pedido);
+        
     }
+    public List<Pedido> obtenerTodosLosPedidos() { return pedidoRepository.findAll(); }
 }

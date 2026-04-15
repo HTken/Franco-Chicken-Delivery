@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Mi Perfil | Franco Chicken</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-20 md:pb-0 transition-colors duration-300">
+    
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 px-6 py-4 md:px-10 lg:px-40 bg-background-light dark:bg-background-dark sticky top-0 z-40 transition-colors duration-300">
+        <div tabindex="0" class="flex items-center gap-4 text-primary cursor-pointer focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-lg p-1" onclick="window.location.href='menu.html'" onkeydown="if(event.key === 'Enter') window.location.href='menu.html'">
+            <div class="size-6">
+                <span class="material-symbols-outlined text-3xl">restaurant</span>
+            </div>
+            <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em]">Franco Chicken</h2>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="window.location.href='carrito.html'" class="relative flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">0</span>
+            </button>
+            <button onclick="window.location.href='pedidos.html'" class="flex items-center justify-center rounded-lg h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                <span class="material-symbols-outlined">receipt_long</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <div class="flex items-center gap-2 mb-6">
+            <button onclick="window.location.href='menu.html'" class="text-primary hover:bg-primary/10 p-2 rounded-full transition-colors flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-primary/50">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <div>
+                <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Mi Cuenta</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Actualiza tu información personal y de entrega</p>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-primary/5 rounded-2xl border border-slate-200 dark:border-primary/10 overflow-hidden shadow-sm">
+            
+            <div class="p-6 md:p-8 border-b border-slate-200 dark:border-primary/10 flex flex-col md:flex-row items-center gap-6">
+                <div tabindex="0" class="relative group cursor-pointer focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-full" onclick="document.getElementById('input-avatar').click()" onkeydown="if(event.key === 'Enter') document.getElementById('input-avatar').click()">
+                    <div class="size-24 rounded-full bg-primary/20 border-2 border-primary overflow-hidden flex items-center justify-center relative">
+                        <img id="avatar-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?&w=150&h=150&q=80&auto=format&fit=crop" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-70" />
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:flex">
+                            <span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-lg hover:bg-primary/90 transition-transform active:scale-95 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-sm">edit</span>
+                    </div>
+                    <input type="file" id="input-avatar" accept="image/*" class="hidden" onchange="cambiarFotoPerfil(event)">
+                </div>
+
+                <div class="text-center md:text-left">
+                    <h2 id="display-nombre" class="text-xl font-bold">Cargando...</h2>
+                    <p id="display-email" class="text-slate-500 dark:text-slate-400 text-sm">cargando@email.com</p>
+                    <span class="inline-block mt-2 bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Cliente Frecuente</span>
+                </div>
+            </div>
+
+            <form id="form-perfil" onsubmit="actualizarPerfil(event)" class="p-6 md:p-8 space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nombre Completo</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-slate-400 text-sm">person</span>
+                            </div>
+                            <input id="perfil-nombre" required class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white" type="text"/>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Teléfono</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-slate-400 text-sm">call</span>
+                            </div>
+                            <input id="perfil-telefono" required class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white" type="tel"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Dirección de Entrega Principal</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">location_on</span>
+                        </div>
+                        <input id="perfil-direccion" class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white" placeholder="Ej. Av. Javier Prado Este 1230, Dpto 402" type="text"/>
+                    </div>
+                    <p class="text-xs text-slate-500">Esta dirección se llenará automáticamente cuando hagas un pedido.</p>
+                </div>
+
+                <hr class="border-slate-200 dark:border-primary/10">
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nueva Contraseña (Opcional)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-slate-400 text-sm">lock</span>
+                        </div>
+                        <input id="perfil-password" class="w-full pl-10 pr-10 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all dark:text-white placeholder:text-slate-400" placeholder="Déjalo en blanco para no cambiarla" type="password"/>
+                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-lg p-1 my-2">
+                            <span id="eye-icon" class="material-symbols-outlined text-lg">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button type="submit" class="flex-1 bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-95 flex justify-center items-center gap-2 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                        <span class="material-symbols-outlined text-sm">save</span> Guardar Cambios
+                    </button>
+                    <button type="button" onclick="cerrarSesion()" class="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold py-3.5 px-6 rounded-xl transition-all active:scale-95 flex justify-center items-center gap-2 focus:outline-none focus:ring-4 focus:ring-red-500/50">
+                        <span class="material-symbols-outlined text-sm">logout</span> Cerrar Sesión
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-primary/10 px-6 py-3 flex justify-between items-center z-30 transition-colors duration-300">
+        <button onclick="window.location.href='menu.html'" class="flex flex-col items-center gap-1 text-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined">restaurant_menu</span>
+            <span class="text-[10px] font-bold">Menú</span>
+        </button>
+        <button onclick="window.location.href='pedidos.html'" class="flex flex-col items-center gap-1 text-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="text-[10px] font-bold">Pedidos</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 text-primary focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">person</span>
+            <span class="text-[10px] font-bold">Perfil</span>
+        </button>
+    </div>
+
+    <button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-24 right-4 md:bottom-8 md:right-8 bg-blue-600 text-white p-3 rounded-full shadow-2xl z-50 hover:bg-blue-700 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-400">
+        <span class="material-symbols-outlined text-3xl">accessibility_new</span>
+    </button>
+
+    <div id="panel-accesibilidad" class="fixed bottom-40 right-4 md:bottom-24 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+            <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        
+        <div class="mb-5">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+            <div class="flex gap-2">
+                <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A-
+                </button>
+                <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+                <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A+
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+                <span id="texto-tema">Modo Claro</span>
+            </button>
+        </div>
+    </div>
+    <script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
+
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    let usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || JSON.parse(sessionStorage.getItem('usuarioActivo'));
+    
+    if (!usuarioActivo || usuarioActivo.rol !== 'CLIENTE') {
+        window.location.href = 'index.html';
+    } else {
+        document.getElementById('display-nombre').innerText = usuarioActivo.nombre;
+        document.getElementById('display-email').innerText = usuarioActivo.email;
+        
+        document.getElementById('perfil-nombre').value = usuarioActivo.nombre;
+        document.getElementById('perfil-telefono').value = usuarioActivo.telefono || '';
+        document.getElementById('perfil-direccion').value = usuarioActivo.direccion || '';
+
+        const imagenGuardada = localStorage.getItem('fotoPerfil_' + (usuarioActivo.id || usuarioActivo.idUsuario));
+        if (imagenGuardada) {
+            document.getElementById('avatar-img').src = imagenGuardada;
+        }
+    }
+
+    function actualizarContador() {
+        let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        const total = carrito.reduce((suma, item) => suma + item.cantidad, 0);
+        document.getElementById('cart-count').innerText = total;
+    }
+    actualizarContador();
+
+    function togglePassword() {
+        const input = document.getElementById('perfil-password');
+        const icon = document.getElementById('eye-icon');
+        
+        if (input.type === "password") {
+            input.type = "text";
+            icon.innerText = "visibility_off";
+        } else {
+            input.type = "password";
+            icon.innerText = "visibility";
+        }
+    }
+
+    function cambiarFotoPerfil(event) {
+        const archivo = event.target.files[0];
+        if (archivo) {
+            const lector = new FileReader();
+            lector.onload = function(e) {
+                const urlImagen = e.target.result;
+                document.getElementById('avatar-img').src = urlImagen;
+                
+                const idUsuario = usuarioActivo.id || usuarioActivo.idUsuario;
+                localStorage.setItem('fotoPerfil_' + idUsuario, urlImagen);
+                
+                alert("¡Foto de perfil actualizada en este dispositivo! 📸");
+            }
+            lector.readAsDataURL(archivo);
+        }
+    }
+
+    async function actualizarPerfil(event) {
+        event.preventDefault();
+
+        const nuevoNombre = document.getElementById('perfil-nombre').value;
+        const nuevoTelefono = document.getElementById('perfil-telefono').value;
+        const nuevaDireccion = document.getElementById('perfil-direccion').value;
+        const nuevaPassword = document.getElementById('perfil-password').value;
+
+        const idUsuario = usuarioActivo.id || usuarioActivo.idUsuario;
+
+        const usuarioActualizado = {
+            id: idUsuario, 
+            nombre: nuevoNombre,
+            email: usuarioActivo.email, 
+            telefono: nuevoTelefono,
+            direccion: nuevaDireccion,
+            rol: usuarioActivo.rol,
+            password: nuevaPassword.trim() !== '' ? nuevaPassword : usuarioActivo.password
+        };
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/usuarios/${idUsuario}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(usuarioActualizado)
+            });
+
+            if (response.ok) {
+                const usuarioGuardado = await response.json();
+                
+                if (localStorage.getItem('usuarioActivo')) {
+                    localStorage.setItem('usuarioActivo', JSON.stringify(usuarioGuardado));
+                } else {
+                    sessionStorage.setItem('usuarioActivo', JSON.stringify(usuarioGuardado));
+                }
+                
+                usuarioActivo = usuarioGuardado;
+                document.getElementById('display-nombre').innerText = usuarioGuardado.nombre;
+                document.getElementById('perfil-password').value = '';
+                
+                alert("¡Perfil actualizado con éxito! 🍗");
+            } else {
+                alert("Hubo un error al actualizar tus datos. Verifica que el endpoint PUT exista en tu Spring Boot.");
+            }
+        } catch (error) {
+            console.error("Error al actualizar:", error);
+            alert("No se pudo conectar con el servidor.");
+        }
+    }
+
+    window.cerrarSesion = function() {
+        localStorage.removeItem('usuarioActivo');
+        sessionStorage.removeItem('usuarioActivo'); 
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>

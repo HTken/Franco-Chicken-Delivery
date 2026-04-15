@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "deliveryweb"
+		},
+		{
+			"path": "franco_chicken_frontend"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "franco_chicken_frontend",
+		"java.configuration.updateBuildConfiguration": "interactive",
+		"java.compile.nullAnalysis.mode": "automatic"
+	}
+}

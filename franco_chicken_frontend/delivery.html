@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Franco Chicken Rider App</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2460d",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: { "display": ["Work Sans"] }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Work Sans', sans-serif; min-height: max(884px, 100dvh); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative transition-colors duration-300">
+    
+    <header class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-40 border-b border-primary/10 transition-colors duration-300">
+        <div class="flex size-12 shrink-0 items-center">
+            <div id="header-avatar" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" style='background-image: url("https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=150&h=150")'></div>
+        </div>
+        <div class="flex-1 px-3">
+            <h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Franco Chicken Rider</h1>
+            <p id="rider-name" class="text-xs text-primary font-medium">Repartidor Oficial</p>
+        </div>
+        <div class="flex w-12 items-center justify-end">
+            <button onclick="cerrarSesion()" class="relative flex size-10 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30 text-red-500 hover:bg-red-200 transition-colors focus:outline-none focus:ring-4 focus:ring-red-500/50">
+                <span class="material-symbols-outlined">logout</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto pb-24 relative">
+        
+        <div id="seccion-ordenes" class="block block-transition">
+            <section class="p-4">
+                <div class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl border border-primary/20 bg-primary/5 p-5 flex-row items-center">
+                    <div class="flex flex-col gap-1">
+                        <p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Rider Status</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm font-normal leading-normal">En línea para recibir pedidos</p>
+                    </div>
+                    <label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-slate-300 dark:bg-slate-700 p-0.5 transition-colors has-[:checked]:bg-green-500 focus-within:ring-4 focus-within:ring-green-500/50">
+                        <input checked class="peer sr-only" type="checkbox"/>
+                        <div class="h-full w-[27px] rounded-full bg-white shadow-md transition-all peer-checked:translate-x-[20px]"></div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="px-4 py-2">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-200 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-300 dark:border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Ganancias Hoy</p>
+                        <p id="ganancias-hoy" class="text-xl font-bold text-primary mt-1">S/ 0.00</p>
+                    </div>
+                    <div class="bg-slate-200 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-300 dark:border-slate-700">
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Entregas Hoy</p>
+                        <p id="entregas-hoy" class="text-xl font-bold text-primary mt-1">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="px-4 pt-6 pb-2">
+                <div class="flex bg-slate-200 dark:bg-slate-800/80 rounded-xl p-1 mb-4 border border-slate-300 dark:border-slate-700">
+                    <button id="tab-disponibles" onclick="cambiarPestaña('disponibles')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        Nuevos Viajes
+                    </button>
+                    <button id="tab-ruta" onclick="cambiarPestaña('ruta')" class="flex-1 py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-300 transition-all flex justify-center items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        Mi Ruta <span id="active-count" class="bg-primary text-white px-2 py-0.5 rounded-full text-[10px] font-black">0</span>
+                    </button>
+                </div>
+                
+                <div id="pedidos-container" class="space-y-4">
+                    <p class="text-center text-slate-500 mt-10">Buscando pedidos...</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="seccion-historial" class="hidden px-4 py-6">
+            <div class="mb-6 flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white leading-tight">Mi Historial</h2>
+                    <p class="text-sm text-slate-500">Todo lo que entregaste a salvo aquí.</p>
+                </div>
+                <div class="bg-emerald-500/10 text-emerald-600 px-3 py-1 rounded-lg border border-emerald-500/20 text-xs font-bold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">verified</span> Completados
+                </div>
+            </div>
+
+            <div id="historial-container" class="space-y-3">
+                <p class="text-center text-slate-500 mt-10">Cargando historial...</p>
+            </div>
+        </div>
+
+        <div id="seccion-perfil" class="hidden px-4 py-6">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white leading-tight">Mi Perfil</h2>
+                <p class="text-sm text-slate-500">Ajustes y cuenta de repartidor.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+                <div class="p-6 text-center border-b border-slate-100 dark:border-slate-700">
+                    
+                    <div tabindex="0" class="relative group cursor-pointer size-20 mx-auto rounded-full bg-primary/20 border-4 border-primary/30 flex items-center justify-center mb-3 overflow-hidden focus:outline-none focus:ring-4 focus:ring-primary/50" onclick="document.getElementById('input-avatar-rider').click()" onkeydown="if(event.key === 'Enter') document.getElementById('input-avatar-rider').click()">
+                        <img id="avatar-img-rider" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=150&h=150" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-60">
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-white text-2xl">photo_camera</span>
+                        </div>
+                        <input type="file" id="input-avatar-rider" accept="image/*" class="hidden" onchange="cambiarFotoPerfilRider(event)">
+                    </div>
+
+                    <h3 id="perfil-display-nombre" class="text-xl font-bold text-slate-900 dark:text-white">Cargando...</h3>
+                    <p id="perfil-display-email" class="text-sm text-slate-500">cargando@email.com</p>
+                    <span class="inline-block mt-2 bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-primary/20">Motorizado</span>
+                </div>
+
+                <form id="form-perfil-rider" onsubmit="actualizarPerfilRider(event)" class="p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Nombre Completo</label>
+                        <input id="perfil-nombre" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-slate-900 dark:text-white transition-all" type="text">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Celular (Contacto)</label>
+                        <input id="perfil-telefono" required class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-slate-900 dark:text-white transition-all" type="tel" placeholder="999 999 999">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Nueva Contraseña</label>
+                        <input id="perfil-password" class="w-full bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-slate-900 dark:text-white placeholder-slate-400 transition-all" type="password" placeholder="Dejar en blanco para no cambiarla">
+                    </div>
+
+                    <div class="pt-4 flex flex-col gap-3">
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 rounded-xl transition-transform active:scale-95 shadow-lg shadow-primary/20 flex justify-center items-center gap-2 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                            <span class="material-symbols-outlined text-[20px]">save</span> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </main>
+
+    <div id="modal-detalle" class="fixed inset-0 z-[100] hidden flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md sm:rounded-3xl rounded-t-3xl shadow-2xl overflow-hidden transform transition-all border border-slate-200 dark:border-slate-800 sm:m-4 max-h-[85vh] flex flex-col">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+                <div>
+                    <h3 class="font-bold text-lg flex items-center gap-2 text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-primary">shopping_bag</span> ¿Qué lleva la bolsa?
+                    </h3>
+                    <p id="modal-cliente-nombre" class="text-xs text-slate-500 mt-1">Cliente: Cargando...</p>
+                </div>
+                <button onclick="cerrarModalDetalle()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white bg-slate-200 dark:bg-slate-800 rounded-full p-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1">
+                <ul id="lista-detalle-productos" class="space-y-4 divide-y divide-slate-100 dark:divide-slate-800"></ul>
+            </div>
+            <div class="p-5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
+                <button onclick="cerrarModalDetalle()" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 rounded-xl transition-all active:scale-95 shadow-lg shadow-primary/20 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                    Entendido, ¡todo listo!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-slate-100 dark:bg-background-dark border-t border-slate-300 dark:border-primary/20 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.05)] transition-colors duration-300">
+        <div class="flex items-center justify-around h-20 px-4">
+            <button id="nav-ordenes" onclick="cambiarPantalla('ordenes')" class="flex flex-col items-center gap-1 text-primary transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+                <span class="material-symbols-outlined text-[28px]">moped</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Órdenes</p>
+            </button>
+            <button id="nav-historial" onclick="cambiarPantalla('historial')" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+                <span class="material-symbols-outlined text-[28px]">history</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Historial</p>
+            </button>
+            <button id="nav-perfil" onclick="cambiarPantalla('perfil')" class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1">
+                <span class="material-symbols-outlined text-[28px]">person</span>
+                <p class="text-[10px] font-bold uppercase tracking-wider">Perfil</p>
+            </button>
+        </div>
+    </nav>
+
+    <button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-28 right-4 md:bottom-28 md:right-8 bg-orange-500 text-white p-3 rounded-full shadow-[0_0_20px_rgba(249,115,22,0.8)] z-50 hover:bg-orange-600 hover:scale-110 transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-orange-300">
+        <span class="material-symbols-outlined text-3xl">accessibility_new</span>
+    </button>
+
+    <div id="panel-accesibilidad" class="fixed bottom-44 right-4 md:bottom-44 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+            <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        
+        <div class="mb-5">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+            <div class="flex gap-2">
+                <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A-
+                </button>
+                <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+                <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A+
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+                <span id="texto-tema">Modo Claro</span>
+            </button>
+        </div>
+    </div>
+    <script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
+
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    let usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo')) || JSON.parse(sessionStorage.getItem('usuarioActivo'));
+    
+    if (!usuarioActivo || (usuarioActivo.rol !== 'REPARTIDOR' && usuarioActivo.rol !== 'DELIVERY')) {
+        alert("Acceso denegado. Solo personal de Delivery.");
+        window.location.href = 'index.html'; 
+    } else {
+        document.getElementById('rider-name').innerText = usuarioActivo.nombre;
+        
+        const idMotorizado = usuarioActivo.id || usuarioActivo.idUsuario;
+        const imagenGuardada = localStorage.getItem('fotoPerfil_' + idMotorizado);
+        if (imagenGuardada) {
+            document.getElementById('header-avatar').style.backgroundImage = `url('${imagenGuardada}')`;
+            const profileImg = document.getElementById('avatar-img-rider');
+            if(profileImg) profileImg.src = imagenGuardada;
+        }
+    }
+
+    const idMotorizado = usuarioActivo.id || usuarioActivo.idUsuario;
+    let todosLosPedidos = [];
+    let pestanaActual = 'disponibles';
+    let pantallaApp = 'ordenes';
+
+    function cambiarFotoPerfilRider(event) {
+        const archivo = event.target.files[0];
+        if (archivo) {
+            const lector = new FileReader();
+            lector.onload = function(e) {
+                const urlImagen = e.target.result;
+                
+                document.getElementById('avatar-img-rider').src = urlImagen;
+                document.getElementById('header-avatar').style.backgroundImage = `url('${urlImagen}')`;
+                
+                localStorage.setItem('fotoPerfil_' + idMotorizado, urlImagen);
+                alert("¡Foto de perfil actualizada, mi king! 📸");
+            }
+            lector.readAsDataURL(archivo);
+        }
+    }
+
+    async function cargarPedidosDelivery() {
+        try {
+            const response = await fetch('http://localhost:8080/api/pedidos');
+            todosLosPedidos = await response.json();
+            
+            calcularEstadisticasHoy(todosLosPedidos);
+            
+            if(pantallaApp === 'ordenes') dibujarPedidosActivos();
+            else if (pantallaApp === 'historial') dibujarHistorial();
+
+        } catch (error) {
+            console.error("Error al cargar pedidos:", error);
+            if(pantallaApp === 'ordenes') {
+                document.getElementById('pedidos-container').innerHTML = '<p class="text-red-500 text-center font-bold">Error al conectar con la central.</p>';
+            }
+        }
+    }
+
+    function calcularEstadisticasHoy(pedidos) {
+        const hoy = new Date().toDateString();
+        const entregadosHoy = pedidos.filter(p => p.estado === 'ENTREGADO' && new Date(p.fechaPedido).toDateString() === hoy);
+        const ganancias = entregadosHoy.reduce((suma, p) => suma + p.total, 0);
+        document.getElementById('entregas-hoy').innerText = entregadosHoy.length;
+        document.getElementById('ganancias-hoy').innerText = `S/ ${ganancias.toFixed(2)}`;
+    }
+
+    window.cambiarPantalla = function(pantalla) {
+        pantallaApp = pantalla;
+        
+        document.getElementById('seccion-ordenes').classList.toggle('hidden', pantalla !== 'ordenes');
+        document.getElementById('seccion-historial').classList.toggle('hidden', pantalla !== 'historial');
+        document.getElementById('seccion-perfil').classList.toggle('hidden', pantalla !== 'perfil');
+
+        const claseActiva = "flex flex-col items-center gap-1 text-primary transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1";
+        const claseInactiva = "flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors focus:outline-none focus:ring-4 focus:ring-primary/50 rounded-xl p-1";
+        document.getElementById('nav-ordenes').className = (pantalla === 'ordenes') ? claseActiva : claseInactiva;
+        document.getElementById('nav-historial').className = (pantalla === 'historial') ? claseActiva : claseInactiva;
+        document.getElementById('nav-perfil').className = (pantalla === 'perfil') ? claseActiva : claseInactiva;
+
+        if (pantalla === 'historial') dibujarHistorial();
+        if (pantalla === 'ordenes') dibujarPedidosActivos();
+        if (pantalla === 'perfil') cargarDatosPerfil();
+    }
+
+    function cargarDatosPerfil() {
+        document.getElementById('perfil-display-nombre').innerText = usuarioActivo.nombre;
+        document.getElementById('perfil-display-email').innerText = usuarioActivo.email;
+        
+        document.getElementById('perfil-nombre').value = usuarioActivo.nombre;
+        document.getElementById('perfil-telefono').value = usuarioActivo.telefono || '';
+        document.getElementById('perfil-password').value = '';
+    }
+
+    async function actualizarPerfilRider(event) {
+        event.preventDefault();
+        
+        const nuevoNombre = document.getElementById('perfil-nombre').value;
+        const nuevoTelefono = document.getElementById('perfil-telefono').value;
+        const nuevaPassword = document.getElementById('perfil-password').value;
+
+        const usuarioActualizado = {
+            id: idMotorizado,
+            nombre: nuevoNombre,
+            email: usuarioActivo.email,
+            telefono: nuevoTelefono,
+            direccion: usuarioActivo.direccion, 
+            rol: usuarioActivo.rol,
+            password: nuevaPassword.trim() !== '' ? nuevaPassword : usuarioActivo.password
+        };
+
+        try {
+            const response = await fetch(`http://localhost:8080/api/usuarios/${idMotorizado}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(usuarioActualizado)
+            });
+
+            if (response.ok) {
+                const usuarioGuardado = await response.json();
+                localStorage.setItem('usuarioActivo', JSON.stringify(usuarioGuardado));
+                usuarioActivo = usuarioGuardado;
+                
+                document.getElementById('rider-name').innerText = usuarioActivo.nombre;
+                cargarDatosPerfil(); 
+                alert("¡Perfil de repartidor actualizado! 🏍️");
+            } else {
+                alert("Hubo un error al guardar tus datos.");
+            }
+        } catch (error) {
+            console.error("Error al actualizar perfil:", error);
+            alert("No se pudo conectar con el servidor.");
+        }
+    }
+
+
+    function dibujarHistorial() {
+        const container = document.getElementById('historial-container');
+        container.innerHTML = '';
+        const misEntregas = todosLosPedidos.filter(p => p.estado === 'ENTREGADO');
+
+        if (misEntregas.length === 0) {
+            container.innerHTML = `
+            <div class="text-center py-16 bg-slate-200 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                <span class="material-symbols-outlined text-5xl text-slate-400 mb-2">inbox</span>
+                <p class="text-slate-500 font-medium">Aún no tienes entregas registradas.</p>
+            </div>`;
+            return;
+        }
+
+        misEntregas.sort((a, b) => b.id - a.id);
+        misEntregas.forEach(pedido => {
+            const fechaObj = new Date(pedido.fechaPedido);
+            const hora = fechaObj.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+            const fecha = fechaObj.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' });
+            const numItems = pedido.detalles.reduce((acc, det) => acc + det.cantidad, 0);
+
+            container.innerHTML += `
+            <div class="bg-slate-200 dark:bg-slate-800/80 rounded-xl p-4 flex justify-between items-center border border-slate-300 dark:border-slate-700 shadow-sm">
+                <div class="flex items-center gap-4">
+                    <div class="bg-emerald-500/10 text-emerald-500 size-10 rounded-full flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined">done_all</span>
+                    </div>
+                    <div>
+                        <p class="text-slate-900 dark:text-white font-bold leading-tight">Orden #${pedido.id}</p>
+                        <p class="text-xs text-slate-500 line-clamp-1">${pedido.cliente.nombre} • ${numItems} prod.</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">${fecha} a las ${hora}</p>
+                    </div>
+                </div>
+                <div class="text-right shrink-0">
+                    <p class="text-emerald-500 font-black text-lg">+ S/ ${pedido.total.toFixed(2)}</p>
+                </div>
+            </div>`;
+        });
+    }
+
+    window.cambiarPestaña = function(tab) {
+        pestanaActual = tab;
+        const btnDisponibles = document.getElementById('tab-disponibles');
+        const btnRuta = document.getElementById('tab-ruta');
+
+        if (tab === 'disponibles') {
+            btnDisponibles.className = "flex-1 py-2 text-sm font-bold rounded-lg bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/50";
+            btnRuta.className = "flex-1 py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-300 transition-all flex justify-center items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50";
+        } else {
+            btnRuta.className = "flex-1 py-2 text-sm font-bold rounded-lg bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all flex justify-center items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary/50";
+            btnDisponibles.className = "flex-1 py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-300 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50";
+        }
+        dibujarPedidosActivos();
+    }
+
+    function dibujarPedidosActivos() {
+        const container = document.getElementById('pedidos-container');
+        container.innerHTML = '';
+
+        let pedidosFiltrados = [];
+        if (pestanaActual === 'disponibles') {
+            pedidosFiltrados = todosLosPedidos.filter(p => p.estado === 'PREPARANDO');
+        } else {
+            pedidosFiltrados = todosLosPedidos.filter(p => p.estado === 'EN_CAMINO');
+        }
+
+        const cantRuta = todosLosPedidos.filter(p => p.estado === 'EN_CAMINO').length;
+        document.getElementById('active-count').innerText = cantRuta;
+
+        if (pedidosFiltrados.length === 0) {
+            container.innerHTML = `<p class="text-center text-slate-500 mt-10 font-medium">No hay pedidos ${pestanaActual === 'disponibles' ? 'nuevos en cocina' : 'en tu ruta actual'}.</p>`;
+            return;
+        }
+
+        pedidosFiltrados.sort((a, b) => a.id - b.id);
+
+        pedidosFiltrados.forEach(pedido => {
+            const numItems = pedido.detalles.reduce((acc, det) => acc + det.cantidad, 0);
+            const urlGoogleMaps = `http://maps.google.com/?q=${encodeURIComponent(pedido.direccionEntrega)}`;
+            
+            container.innerHTML += `
+            <div class="flex flex-col gap-4 rounded-xl bg-slate-200 dark:bg-slate-800/80 p-4 border border-primary/50 shadow-lg shadow-primary/10 relative overflow-hidden focus-within:ring-2 focus-within:ring-primary/50">
+                ${pestanaActual === 'ruta' ? '<div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>' : '<div class="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>'}
+                
+                <div class="flex justify-between items-start">
+                    <div class="flex flex-col gap-1 pl-2">
+                        <div class="flex items-center gap-2">
+                            ${pestanaActual === 'disponibles' 
+                                ? '<span class="size-2 rounded-full bg-amber-500"></span><p class="text-amber-500 text-xs font-bold uppercase tracking-widest">En Cocina</p>' 
+                                : '<span class="size-2 rounded-full bg-blue-500 animate-pulse"></span><p class="text-blue-500 text-xs font-bold uppercase tracking-widest">En Camino</p>'}
+                        </div>
+                        <p class="text-slate-900 dark:text-white text-lg font-bold">Pedido #${pedido.id}</p>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm font-medium">Cliente: ${pedido.cliente.nombre}</p>
+                        
+                        <button onclick="abrirModalDetalle(${pedido.id})" class="text-primary hover:text-primary/80 text-xs font-bold flex items-center gap-1 mt-1 transition-colors w-max focus:outline-none focus:ring-2 focus:ring-primary rounded p-1">
+                            <span class="material-symbols-outlined text-[14px]">visibility</span> Ver contenido de la bolsa (${numItems})
+                        </button>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">A cobrar</p>
+                        <p class="text-primary text-xl font-black">S/ ${pedido.total.toFixed(2)}</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-3 flex gap-3 items-center border border-slate-100 dark:border-slate-700">
+                    <div class="bg-primary/10 text-primary p-2 rounded-full shrink-0">
+                        <span class="material-symbols-outlined text-sm">location_on</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-700 dark:text-slate-300 leading-tight">${pedido.direccionEntrega}</p>
+                </div>
+                
+                <div class="flex gap-2 mt-1">
+                    ${pestanaActual === 'disponibles' ? `
+                        <button onclick="aceptarViaje(${pedido.id})" class="flex-1 bg-primary text-white h-12 rounded-lg text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/30 hover:bg-primary/90 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                            <span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+                            ACEPTAR VIAJE
+                        </button>
+                    ` : `
+                        <a href="${urlGoogleMaps}" target="_blank" class="flex-1 bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-white h-12 rounded-lg text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-400 dark:hover:bg-slate-600 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-slate-500">
+                            <span class="material-symbols-outlined text-[20px]">map</span> Mapa
+                        </a>
+                        <button onclick="marcarEntregado(${pedido.id})" class="flex-[2] bg-blue-500 text-white h-12 rounded-lg text-sm font-black flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 hover:bg-blue-600 transition-transform active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-500/50">
+                            <span class="material-symbols-outlined text-[20px]">check_circle</span> ENTREGADO
+                        </button>
+                    `}
+                </div>
+            </div>`;
+        });
+    }
+
+    window.abrirModalDetalle = function(pedidoId) {
+        const pedido = todosLosPedidos.find(p => p.id === pedidoId);
+        if (!pedido) return;
+
+        document.getElementById('modal-cliente-nombre').innerText = `Cliente: ${pedido.cliente.nombre}`;
+        const listaUI = document.getElementById('lista-detalle-productos');
+        listaUI.innerHTML = '';
+
+        pedido.detalles.forEach(det => {
+            const esBebida = det.producto.categoria && det.producto.categoria.toLowerCase().includes('bebida');
+            const colorIcono = esBebida ? 'text-blue-500' : 'text-primary';
+            const bgIcono = esBebida ? 'bg-blue-500/10' : 'bg-primary/10';
+
+            listaUI.innerHTML += `
+            <li class="pt-4 first:pt-0 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="${bgIcono} ${colorIcono} size-8 rounded-lg flex items-center justify-center font-black text-sm shrink-0">
+                        ${det.cantidad}x
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-sm text-slate-700 dark:text-slate-200">${det.producto.nombre}</span>
+                        ${esBebida ? '<span class="text-[10px] text-blue-500 font-bold uppercase tracking-wider">Bebida / Frío</span>' : ''}
+                    </div>
+                </div>
+            </li>`;
+        });
+
+        document.getElementById('modal-detalle').classList.remove('hidden');
+    };
+
+    window.cerrarModalDetalle = function() { document.getElementById('modal-detalle').classList.add('hidden'); };
+
+    async function aceptarViaje(pedidoId) {
+        try {
+            const response = await fetch(`http://localhost:8080/api/pedidos/${pedidoId}/delivery/${idMotorizado}`, { method: 'PUT' });
+            if(response.ok) {
+                await cargarPedidosDelivery();
+                cambiarPestaña('ruta'); 
+            } else { alert("Uy, parece que otro motorizado te ganó el viaje."); }
+        } catch(error) { console.error("Error al aceptar viaje:", error); }
+    }
+
+    async function marcarEntregado(pedidoId) {
+        if(!confirm("¿Confirmas que el cliente ya recibió su pedido?")) return;
+        try {
+            const response = await fetch(`http://localhost:8080/api/pedidos/${pedidoId}/estado?nuevoEstado=ENTREGADO`, { method: 'PUT' });
+            if(response.ok) {
+                alert("¡Excelente trabajo! Entrega completada. 💸");
+                cargarPedidosDelivery();
+            }
+        } catch(error) { console.error("Error al marcar entregado:", error); }
+    }
+
+    window.cerrarSesion = function() {
+        localStorage.removeItem('usuarioActivo');
+        window.location.href = 'index.html';
+    }
+
+    cargarPedidosDelivery();
+    setInterval(cargarPedidosDelivery, 10000); 
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Crear Cuenta | Franco Chicken</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee6c2b",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center transition-colors duration-300 relative">
+    
+    <div class="relative w-full min-h-screen flex items-center justify-center p-4 md:p-8 bg-cover bg-center" style="background-image: linear-gradient(rgba(34, 22, 16, 0.85), rgba(34, 22, 16, 0.95)), url('https://www.recetasnestlecam.com/sites/default/files/srh_recipes/80e97f8f6388192468b95a3cf4e5dcb4.jpg');">
+        
+        <div class="w-full max-w-lg bg-background-dark/80 backdrop-blur-md border border-primary/20 rounded-xl overflow-hidden shadow-2xl relative z-10">
+            <div class="relative h-48 bg-cover bg-center" style="background-image: linear-gradient(0deg, rgba(34, 22, 16, 1) 0%, rgba(34, 22, 16, 0) 100%), url('https://www.recetasnestlecam.com/sites/default/files/srh_recipes/80e97f8f6388192468b95a3cf4e5dcb4.jpg');">
+                <div class="absolute inset-0 flex flex-col justify-end p-8">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="material-symbols-outlined text-primary text-4xl">local_fire_department</span>
+                        <h1 class="text-3xl font-bold tracking-tight text-white">Franco Chicken</h1>
+                    </div>
+                    <p class="text-slate-300 text-sm font-medium">Únete a la experiencia del auténtico sabor a la brasa</p>
+                </div>
+            </div>
+
+            <div class="p-8 space-y-5">
+                <div class="space-y-1">
+                    <h2 class="text-2xl font-bold text-white">Crear Cuenta</h2>
+                    <p class="text-slate-400 text-sm">Completa tus datos para empezar a disfrutar.</p>
+                </div>
+                
+                <form id="form-registro" class="space-y-4" onsubmit="registrarUsuario(event)">
+                    <div class="space-y-1.5">
+                        <label class="text-sm font-medium text-slate-300 flex items-center gap-2" for="reg-nombre">
+                            <span class="material-symbols-outlined text-sm text-primary">person</span>
+                            Nombre Completo
+                        </label>
+                        <input id="reg-nombre" required class="w-full bg-background-dark border border-primary/30 rounded-lg h-12 px-4 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="Ej. Juan Pérez" type="text"/>
+                    </div>
+                    
+                    <div class="space-y-1.5">
+                        <label class="text-sm font-medium text-slate-300 flex items-center gap-2" for="reg-email">
+                            <span class="material-symbols-outlined text-sm text-primary">mail</span>
+                            Correo Electrónico
+                        </label>
+                        <input id="reg-email" required class="w-full bg-background-dark border border-primary/30 rounded-lg h-12 px-4 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="usuario@ejemplo.com" type="email"/>
+                    </div>
+                    
+                    <div class="space-y-1.5">
+                        <label class="text-sm font-medium text-slate-300 flex items-center gap-2" for="reg-telefono">
+                            <span class="material-symbols-outlined text-sm text-primary">call</span>
+                            Teléfono
+                        </label>
+                        <input id="reg-telefono" required class="w-full bg-background-dark border border-primary/30 rounded-lg h-12 px-4 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="999 999 999" type="tel"/>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-medium text-slate-300 flex items-center gap-2" for="reg-password">
+                                <span class="material-symbols-outlined text-sm text-primary">lock</span>
+                                Contraseña
+                            </label>
+                            <div class="relative">
+                                <input id="reg-password" required class="w-full bg-background-dark border border-primary/30 rounded-lg h-12 pl-4 pr-10 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="••••••••" type="password"/>
+                                <button type="button" aria-label="Mostrar u ocultar contraseña" onclick="togglePassword('reg-password', 'eye-icon-1')" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-lg p-1 my-2">
+                                    <span id="eye-icon-1" class="material-symbols-outlined text-xl">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-medium text-slate-300 flex items-center gap-2" for="reg-confirm">
+                                <span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+                                Confirmar
+                            </label>
+                            <div class="relative">
+                                <input id="reg-confirm" required class="w-full bg-background-dark border border-primary/30 rounded-lg h-12 pl-4 pr-10 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all" placeholder="••••••••" type="password"/>
+                                <button type="button" aria-label="Mostrar u ocultar confirmación de contraseña" onclick="togglePassword('reg-confirm', 'eye-icon-2')" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-lg p-1 my-2">
+                                    <span id="eye-icon-2" class="material-symbols-outlined text-xl">visibility</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 transition-all active:scale-[0.98] mt-4 flex justify-center items-center gap-2 focus:outline-none focus:ring-4 focus:ring-primary/50" type="submit">
+                        Crear Cuenta <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </form>
+                
+                <div class="pt-6 border-t border-primary/10 text-center">
+                    <p class="text-slate-400 text-sm">
+                        ¿Ya tienes cuenta? 
+                        <a class="text-primary font-semibold hover:underline ml-1 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded" href="index.html">Inicia sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="toggleAccesibilidad()" aria-label="Abrir menú de accesibilidad" class="fixed bottom-6 right-4 md:bottom-8 md:right-8 bg-orange-500 text-white p-3 rounded-full shadow-[0_0_20px_rgba(249,115,22,0.8)] z-50 hover:bg-orange-600 hover:scale-110 transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-orange-300">
+        <span class="material-symbols-outlined text-3xl">accessibility_new</span>
+    </button>
+
+    <div id="panel-accesibilidad" class="fixed bottom-24 right-4 md:bottom-24 md:right-8 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-2xl z-50 border border-slate-200 dark:border-slate-700 hidden w-64 transition-all opacity-0 transform translate-y-4">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-200 dark:border-slate-700 pb-2">
+            <h3 class="font-bold text-slate-900 dark:text-white">Accesibilidad</h3>
+            <button onclick="toggleAccesibilidad()" class="text-slate-500 hover:text-slate-800 dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-primary rounded-full p-1">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        
+        <div class="mb-5">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Tamaño de texto</p>
+            <div class="flex gap-2">
+                <button onclick="cambiarTamanoTexto(-1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A-
+                </button>
+                <div class="flex items-center justify-center font-bold text-slate-500 w-10 text-sm" id="porcentaje-texto">100%</div>
+                <button onclick="cambiarTamanoTexto(1)" class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-transform focus:outline-none focus:ring-2 focus:ring-primary">
+                    A+
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2 font-medium">Contraste visual</p>
+            <button onclick="toggleModoOscuro()" class="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white p-3 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 font-bold border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <span class="material-symbols-outlined text-base" id="icono-tema">light_mode</span>
+                <span id="texto-tema">Modo Claro</span>
+            </button>
+        </div>
+    </div>
+    <script>
+    let nivelTexto = 100;
+    
+    function toggleAccesibilidad() {
+        const panel = document.getElementById('panel-accesibilidad');
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        } else {
+            panel.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 300);
+        }
+    }
+
+    function cambiarTamanoTexto(cambio) {
+        nivelTexto += cambio * 10;
+        if(nivelTexto < 90) nivelTexto = 90;
+        if(nivelTexto > 140) nivelTexto = 140;
+        document.documentElement.style.fontSize = nivelTexto + '%';
+        document.getElementById('porcentaje-texto').innerText = nivelTexto + '%';
+    }
+
+    function toggleModoOscuro() {
+        const htmlElement = document.documentElement;
+        htmlElement.classList.toggle('dark');
+        
+        const esOscuro = htmlElement.classList.contains('dark');
+        document.getElementById('icono-tema').innerText = esOscuro ? 'light_mode' : 'dark_mode';
+        document.getElementById('texto-tema').innerText = esOscuro ? 'Modo Claro' : 'Modo Oscuro';
+    }
+
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        
+        if (input.type === "password") {
+            input.type = "text";
+            icon.innerText = "visibility_off";
+        } else {
+            input.type = "password";
+            icon.innerText = "visibility";
+        }
+    }
+
+    async function registrarUsuario(event) {
+        event.preventDefault();
+
+        const nombre = document.getElementById('reg-nombre').value;
+        const email = document.getElementById('reg-email').value;
+        const telefono = document.getElementById('reg-telefono').value;
+        const password = document.getElementById('reg-password').value;
+        const confirmPassword = document.getElementById('reg-confirm').value;
+
+        if (password !== confirmPassword) {
+            alert("Las contraseñas no coinciden. Por favor, verifica.");
+            return;
+        }
+
+        const nuevoUsuario = {
+            nombre: nombre,
+            email: email,
+            password: password,
+            telefono: telefono,
+            direccion: "",
+            rol: "CLIENTE" 
+        };
+
+        try {
+            const response = await fetch('http://localhost:8080/api/usuarios', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(nuevoUsuario)
+            });
+
+            if (response.ok) {
+                alert("¡Cuenta creada exitosamente! Bienvenido a Franco Chicken.");
+                window.location.href = 'index.html'; 
+            } else {
+                alert("No se pudo crear la cuenta. Tal vez el correo ya está registrado.");
+            }
+        } catch (error) {
+            console.error("Error en el registro:", error);
+            alert("Error al conectar con el servidor.");
+        }
+    }
+</script>
+</body>
+</html>
